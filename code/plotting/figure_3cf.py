@@ -48,16 +48,20 @@ STATES = [
 
 Y_LABEL = 'Fraction variance within\nspontaneous subspace'
 
-# Labelled decades on the log-log panels, as in the published version
-Y_TICKS = [1e-1, 1e-3, 1e-5]
+# Labelled decades on the log-log panels, as in the manuscript.  Note that the
+# older standalone export in Dropbox
+# (SVC_log_plot_w_fit_except_first_dim_frac_covariance_include_error_bar.svg)
+# labels 10^-1, 10^-3 and 10^-5 instead; the assembled figure uses these.
+Y_TICKS = [1e0, 1e-2, 1e-4]
 
 # On the log axes of D and F the lower edge of the error band, mean - s.e.m.,
 # falls to zero or below at many components -- 37 of 100 for L2/3 during
-# movement -- and a log axis cannot draw those, so the band breaks into spikes.
-# The lower edge is therefore held at this fraction of the mean, which keeps the
-# band a continuous ribbon at the cost of understating the error where it is
-# clipped.  Set to None to draw the unclipped band.
-BAND_FLOOR_FRACTION = 0.1
+# movement -- and a log axis cannot draw those, so the band breaks into the
+# downward spikes seen in the published panels.  Set this to a fraction, say
+# 0.1, to hold the lower edge at that fraction of the mean instead, which makes
+# the band a continuous ribbon at the cost of understating the error where it is
+# clipped.  None reproduces the manuscript.
+BAND_FLOOR_FRACTION = None
 
 # Order the layers are drawn in: L5 last, so its points and fit sit on top of
 # L2/3 where the two overlap.  Within each panel the original draws every layer's
