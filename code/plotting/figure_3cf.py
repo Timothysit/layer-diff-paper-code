@@ -54,10 +54,11 @@ ALPHA_TEXT_Y = {'camkii': 0.775, 'rbp4': 0.7}
 # *stationary* spectrum, not the movement one: the list of spectra to fit in the
 # original notebook repeats `rbp4_non_movement_sneur_vals_mean` where it means
 # `rbp4_movement_sneur_vals_mean`, so the stationary curve is fitted twice.  That
-# is why alpha = 1.27 appears for L5 in both panels.  Set this to False to fit
-# each panel's own spectrum instead, which gives 1.22 for L5 during movement.
-# The printout reports both values whichever way this is set.
-REPRODUCE_PUBLISHED_L5_MOVEMENT_FIT = True
+# is why alpha = 1.27 appears for L5 in both panels; fitting the movement
+# spectrum itself gives 1.22.
+#
+# `main()` writes the panel both ways: `figure_3df_svca_spectra_loglog` as
+# published, and `..._corrected` with each panel fitted to its own spectrum.
 
 
 def get_powerlaw(spectrum, trange):
@@ -171,8 +172,13 @@ def plot_panels_ce(spectra, n_mice, save=True):
     return fig
 
 
-def plot_panels_df(spectra, n_mice, save=True):
-    """Panels D and F: the same spectra on log-log axes, with power-law fits."""
+def plot_panels_df(spectra, n_mice, reproduce_published=True, save=True):
+    """
+    Panels D and F: the same spectra on log-log axes, with power-law fits.
+
+    With ``reproduce_published``, the L5 curve of the movement panel is fitted to
+    the stationary spectrum, as in the paper; see the note above.
+    """
     with plt.style.context(splstyle.get_style('nature-reviews')):
         plt.rcParams['svg.fonttype'] = 'none'
 
@@ -193,7 +199,7 @@ def plot_panels_df(spectra, n_mice, save=True):
                                 color=color, alpha=0.15, lw=0)
 
                 fitted_state = state
-                if (REPRODUCE_PUBLISHED_L5_MOVEMENT_FIT
+                if (reproduce_published
                         and genotype == 'rbp4' and state == 'Movement'):
                     fitted_state = 'Stationary'
                 fitted_mean, _ = mean_and_sem(spectra[genotype][fitted_state],
@@ -223,8 +229,10 @@ def plot_panels_df(spectra, n_mice, save=True):
         axs[0].set_yscale('log')
 
     if save:
-        config.save_fig(fig, name='figure_3df_svca_spectra_loglog',
-                        subfolder='figure_3')
+        name = 'figure_3df_svca_spectra_loglog'
+        if not reproduce_published:
+            name += '_corrected'
+        config.save_fig(fig, name=name, subfolder='figure_3')
 
     return fig
 
@@ -232,7 +240,8 @@ def plot_panels_df(spectra, n_mice, save=True):
 def main():
     spectra, n_mice = load_spectra()
     plot_panels_ce(spectra, n_mice)
-    plot_panels_df(spectra, n_mice)
+    plot_panels_df(spectra, n_mice, reproduce_published=True)
+    plot_panels_df(spectra, n_mice, reproduce_published=False)
 
 
 if __name__ == '__main__':
