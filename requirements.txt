@@ -1,0 +1,14 @@
+numpy
+scipy
+pandas
+xarray
+matplotlib
+scikit-learn
+statsmodels
+tqdm
+
+# Plot styling (https://github.com/Timothysit/sciplotlib)
+sciplotlib
+
+# Linear mixed effects models (requires R with lme4 installed)
+pymer4
