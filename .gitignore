@@ -6,6 +6,10 @@ __pycache__/
 # Generated figures
 figures/
 
+# Session context / handoff notes (local only, not for the public repo)
+CLAUDE.local.md
+.context/
+
 # Data
 *.nc
 *.npy
