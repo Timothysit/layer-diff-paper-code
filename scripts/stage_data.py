@@ -63,6 +63,7 @@ def load_manifest(path=MANIFEST):
         d.setdefault('figures', [])
         d.setdefault('npz_keys', [])
         d.setdefault('keep_whole', [])
+        d.setdefault('generated_by', None)
     return datasets
 
 
@@ -137,21 +138,27 @@ def repack_npz(src, dst, keys):
         np.savez_compressed(dst, **{k: d[k] for k in keys})
 
 
-def report(datasets, source):
+def report(datasets, source, dest):
     """Print one line per dataset and return [(dataset, rel_paths, n_bytes)]."""
     rows = []
     for dataset in datasets:
-        rel_paths = matching_files(source, dataset)
+        # Folders written straight into the data root by a script in
+        # code/analysis are already in their published form; there is nothing
+        # to copy, so they are measured where they already are.
+        root = dest if dataset['generated_by'] else source
+        rel_paths = matching_files(root, dataset)
         if rel_paths is None:
             print('  MISSING  %-22s %s' % (dataset['key'], dataset['path']))
             continue
-        folder = os.path.join(source, dataset['path'])
+        folder = os.path.join(root, dataset['path'])
         raw_bytes = sum(os.path.getsize(os.path.join(folder, p)) for p in rel_paths)
         n_bytes = sum(staged_size(os.path.join(folder, p), dataset, p)
                       for p in rel_paths)
         rows.append((dataset, rel_paths, n_bytes))
         note = ', '.join(dataset['figures'])
-        if n_bytes < raw_bytes:
+        if dataset['generated_by']:
+            note = 'written by %s   %s' % (dataset['generated_by'], note)
+        elif n_bytes < raw_bytes:
             note = 'repacked from %s   %s' % (human(raw_bytes), note)
         print('  %-22s %6d files %8s  %s'
               % (dataset['key'], len(rel_paths), human(n_bytes), note))
@@ -200,6 +207,13 @@ def check(datasets, source, dest):
     """Report files that the manifest expects but that are absent from ``dest``."""
     n_missing = 0
     for dataset in datasets:
+        if dataset['generated_by']:
+            present = matching_files(dest, dataset) or []
+            status = 'ok' if present else 'MISSING, run %s' % dataset['generated_by']
+            n_missing += 0 if present else 1
+            print('  %-22s %6d files       %s'
+                  % (dataset['key'], len(present), status))
+            continue
         expected = matching_files(source, dataset)
         if expected is None:
             print('  cannot check %s: not in source tree' % dataset['key'])
@@ -246,13 +260,17 @@ def main():
         return 1 if n_missing else 0
 
     print('Source: %s\nDest:   %s\n' % (args.source, args.dest))
-    rows = report(datasets, args.source)
+    rows = report(datasets, args.source, args.dest)
 
     if args.dry_run:
         return 0
 
     print('\nCopying...')
     for dataset, rel_paths, _ in rows:
+        if dataset['generated_by']:
+            print('  %-22s already in place, written by %s'
+                  % (dataset['key'], dataset['generated_by']))
+            continue
         n_copied = copy_dataset(dataset, rel_paths, args.source, args.dest)
         print('  %-22s %d new, %d already present'
               % (dataset['key'], n_copied, len(rel_paths) - n_copied))

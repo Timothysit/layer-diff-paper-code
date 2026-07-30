@@ -18,6 +18,9 @@
 # npz_keys    for .npz files, publish only these arrays and drop the rest
 # keep_whole  filename glob(s) exempt from npz_keys, published in full -- the
 #             example sessions whose raw traces a panel actually draws
+# generated_by  a script in code/analysis that writes this folder straight into
+#             the data root, instead of it being copied out of the analysis
+#             tree.  Nothing is copied for such an entry; it is only checked.
 #
 # Entries are not recursive by default, which is what leaves the `archive/` and
 # `backup/` subfolders of superseded runs out of the published dataset.
@@ -138,3 +141,19 @@ figures = ["1C", "1D"]
 description = """
 One csv per imaging plane, one row per ROI: Suite2p-derived imaging noise
 level and baseline fluorescence, used to exclude poorly-imaged cells."""
+
+[[dataset]]
+key = "example-vis-raster-2p"
+path = "example-vis-raster"
+include = ["*.npz"]
+generated_by = "code/analysis/extract_example_vis_raster.py"
+figures = ["4A", "4B", "4C"]
+description = """
+The two example sessions drawn in Figure 4A-C, reduced from the raw recordings
+rather than copied out of the analysis tree: the window of activity the rasters
+show, the video-onset trace and motion energy over that window, and each cell's
+trial-averaged response as a fraction of its own pre-stimulus baseline.
+
+This is the one folder in the dataset that a script in `code/analysis` writes
+directly, because these panels are drawn from whole-recording activity that no
+summary table holds. It costs 5 MB, against roughly 2 GB of raw `.nc` files."""

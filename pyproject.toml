@@ -11,6 +11,8 @@ dependencies = [
     # DataFrame.applymap, which pandas 3 removed
     "pandas>=1.5,<3",
     "xarray>=2022.11",
+    # xarray needs a backend to read the .nc recordings that code/analysis reads
+    "netCDF4>=1.6",
     "matplotlib>=3.7",
     "scikit-learn>=1.3",
     "statsmodels>=0.14",
