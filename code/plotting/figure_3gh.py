@@ -139,8 +139,8 @@ def lmer_pvalue(df, metric, formula_rhs, term_index):
         # The interaction term, whose p-value lme4 reports directly
         return model_fit['P-val'].iloc[-1], 'lme4 via pymer4'
     # Two-sided t-test on the term, with lme4's Satterthwaite dof
-    p_val = sstats.t.sf(np.abs(model_fit['T-stat'][term_index]),
-                        model_fit['DF'][term_index]) * 2
+    p_val = sstats.t.sf(np.abs(model_fit['T-stat'].iloc[term_index]),
+                        model_fit['DF'].iloc[term_index]) * 2
     return p_val, 'lme4 via pymer4'
 
 

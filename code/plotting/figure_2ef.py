@@ -110,8 +110,8 @@ def lmer_layer_pvalue(session_df):
 
     model_fit = Lmer(formula, data=session_df).fit()
     # Two-sided t-test on the genotype term, with lme4's Satterthwaite dof
-    p_val = sstats.t.sf(np.abs(model_fit['T-stat'][1]),
-                        model_fit['DF'][1]) * 2
+    p_val = sstats.t.sf(np.abs(model_fit['T-stat'].iloc[1]),
+                        model_fit['DF'].iloc[1]) * 2
     return p_val, 'lme4 via pymer4'
 
 
