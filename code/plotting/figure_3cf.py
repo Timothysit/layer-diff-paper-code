@@ -51,6 +51,12 @@ Y_LABEL = 'Fraction variance within\nspontaneous subspace'
 # Labelled decades on the log-log panels, as in the published version
 Y_TICKS = [1e-1, 1e-3, 1e-5]
 
+# Order the layers are drawn in: L5 last, so its points and fit sit on top of
+# L2/3 where the two overlap.  Within each panel the original draws every layer's
+# points, then every layer's error band over them, then every layer's fit, so
+# each element type forms its own layer of the picture.
+DRAW_ORDER = ['camkii', 'rbp4']
+
 # Where each power-law exponent is written, in axes coordinates
 ALPHA_TEXT_Y = {'camkii': 0.775, 'rbp4': 0.7}
 
@@ -149,14 +155,19 @@ def plot_panels_ce(spectra, n_mice, save=True):
         fig.set_size_inches(6, 3)
 
         for ax, (state, _) in zip(axs, STATES):
-            for genotype in config.GENOTYPE_ORDER:
-                mean, sem = mean_and_sem(spectra[genotype][state],
-                                         n_mice[genotype])
-                dims = np.arange(1, len(mean) + 1)
-                color = config.GENOTYPE_COLORS[genotype]
+            stats = {genotype: mean_and_sem(spectra[genotype][state],
+                                            n_mice[genotype])
+                     for genotype in DRAW_ORDER}
+            dims = np.arange(1, len(stats[DRAW_ORDER[0]][0]) + 1)
 
-                ax.plot(dims, mean, color=color)
-                ax.fill_between(dims, mean - sem, mean + sem, color=color,
+            # Both curves first, then both error bands over them
+            for genotype in config.GENOTYPE_ORDER:
+                ax.plot(dims, stats[genotype][0],
+                        color=config.GENOTYPE_COLORS[genotype])
+            for genotype in DRAW_ORDER:
+                mean, sem = stats[genotype]
+                ax.fill_between(dims, mean - sem, mean + sem,
+                                color=config.GENOTYPE_COLORS[genotype],
                                 alpha=0.3, lw=0)
 
                 print('Figure 3%s %s: first component carries %.1f%% of variance'
@@ -190,18 +201,28 @@ def plot_panels_df(spectra, n_mice, reproduce_published=True, save=True):
         fig.set_size_inches(6, 3)
 
         for ax, (state, _) in zip(axs, STATES):
-            for genotype in config.GENOTYPE_ORDER:
-                mean, sem = mean_and_sem(spectra[genotype][state],
-                                         n_mice[genotype])
-                dims = np.arange(1, len(mean) + 1)
-                color = config.GENOTYPE_COLORS[genotype]
+            stats = {genotype: mean_and_sem(spectra[genotype][state],
+                                            n_mice[genotype])
+                     for genotype in DRAW_ORDER}
+            dims = np.arange(1, len(stats[DRAW_ORDER[0]][0]) + 1)
 
-                ax.scatter(dims, mean, color=color, s=10, alpha=0.8, lw=0)
-                # The error band starts at the second component, which is where
-                # the power law is fitted from
+            # Both sets of points first, so that L5 sits over L2/3
+            for genotype in DRAW_ORDER:
+                ax.scatter(dims, stats[genotype][0],
+                           color=config.GENOTYPE_COLORS[genotype],
+                           s=10, alpha=0.8, lw=0)
+
+            # Then both error bands, over the points.  They start at the second
+            # component, which is where the power law is fitted from.
+            for genotype in DRAW_ORDER:
+                mean, sem = stats[genotype]
                 ax.fill_between(dims[1:], mean[1:] - sem[1:], mean[1:] + sem[1:],
-                                color=color, alpha=0.15, lw=0)
+                                color=config.GENOTYPE_COLORS[genotype],
+                                alpha=0.15, lw=0)
 
+            # Then the fits, on top of everything
+            for genotype in DRAW_ORDER:
+                mean, _ = stats[genotype]
                 fitted_state = state
                 if (reproduce_published
                         and genotype == 'rbp4' and state == 'Movement'):
@@ -214,9 +235,11 @@ def plot_panels_df(spectra, n_mice, reproduce_published=True, save=True):
                 # y_pred[i] is the fitted value at rank i+1 within the tail, so
                 # the line is drawn from rank 2 onwards to line up with it
                 ranks = np.arange(1, len(tail) + 1)
-                ax.plot(ranks[1:], y_pred[1:], color=color)
+                ax.plot(ranks[1:], y_pred[1:],
+                        color=config.GENOTYPE_COLORS[genotype])
                 ax.text(0.7, ALPHA_TEXT_Y[genotype],
-                        r'$\alpha = %.2f$' % alpha, color=color,
+                        r'$\alpha = %.2f$' % alpha,
+                        color=config.GENOTYPE_COLORS[genotype],
                         transform=ax.transAxes)
 
                 own_alpha, _ = get_powerlaw(mean[1:], np.arange(0, len(mean) - 1))
