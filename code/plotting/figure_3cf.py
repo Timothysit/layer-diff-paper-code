@@ -48,8 +48,8 @@ STATES = [
 
 Y_LABEL = 'Fraction variance within\nspontaneous subspace'
 
-# Labelled decades on the log-log panels
-Y_TICKS = [1e0, 1e-2, 1e-4]
+# Labelled decades on the log-log panels, as in the published version
+Y_TICKS = [1e-1, 1e-3, 1e-5]
 
 # Where each power-law exponent is written, in axes coordinates
 ALPHA_TEXT_Y = {'camkii': 0.775, 'rbp4': 0.7}
