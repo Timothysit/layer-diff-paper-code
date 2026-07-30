@@ -207,7 +207,10 @@ def plot_panels_df(spectra, n_mice, reproduce_published=True, save=True):
 
                 tail = fitted_mean[1:]
                 alpha, y_pred = get_powerlaw(tail, np.arange(0, len(tail)))
-                ax.plot(np.arange(1, len(tail)), y_pred[1:], color=color)
+                # y_pred[i] is the fitted value at rank i+1 within the tail, so
+                # the line is drawn from rank 2 onwards to line up with it
+                ranks = np.arange(1, len(tail) + 1)
+                ax.plot(ranks[1:], y_pred[1:], color=color)
                 ax.text(0.7, ALPHA_TEXT_Y[genotype],
                         r'$\alpha = %.2f$' % alpha, color=color,
                         transform=ax.transAxes)
