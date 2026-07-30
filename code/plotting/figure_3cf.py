@@ -28,6 +28,7 @@ import glob
 import os
 
 import matplotlib.pyplot as plt
+import matplotlib.ticker as mticker
 import numpy as np
 import sciplotlib.style as splstyle
 
@@ -46,6 +47,9 @@ STATES = [
 ]
 
 Y_LABEL = 'Fraction variance within\nspontaneous subspace'
+
+# Labelled decades on the log-log panels
+Y_TICKS = [1e0, 1e-2, 1e-4]
 
 # Where each power-law exponent is written, in axes coordinates
 ALPHA_TEXT_Y = {'camkii': 0.775, 'rbp4': 0.7}
@@ -230,6 +234,10 @@ def plot_panels_df(spectra, n_mice, reproduce_published=True, save=True):
         axs[0].set_ylabel(Y_LABEL, size=11)
         axs[0].set_xscale('log')
         axs[0].set_yscale('log')
+        # Three labelled decades and no minor ticks on the value axis, as in the
+        # published panels; the axes share their y scale so setting one is enough
+        axs[0].set_yticks(Y_TICKS)
+        axs[0].yaxis.set_minor_locator(mticker.NullLocator())
 
     if save:
         name = 'figure_3df_svca_spectra_loglog'
