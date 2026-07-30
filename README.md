@@ -38,9 +38,27 @@ curl -LsSf https://astral.sh/uv/install.sh | sh   # if you don't have uv already
 uv sync
 ```
 
-`uv sync` builds `.venv` from the pinned versions in `uv.lock`. A few panels fit
-linear mixed effects models with `pymer4`, which additionally needs R with `lme4`
-installed; add those with `uv sync --group lme`.
+`uv sync` builds `.venv` from the pinned versions in `uv.lock`.
+
+Some panels (Figure 2F and others) fit linear mixed effects models with `lme4`
+through `pymer4`, and are skipped unless you add that group:
+
+```bash
+uv sync --group lme
+```
+
+`pymer4` reaches R through `rpy2`, which is compiled at install time. On Debian
+or Ubuntu that needs R itself plus the headers and libraries it links against:
+
+```bash
+sudo apt install r-base-dev libbz2-dev
+R -e 'install.packages("lme4")'
+```
+
+`rpy2` is pinned below 3.6, which is the last line that works with R 4.3; if you
+are on R 4.4 or newer you can relax that pin in `pyproject.toml`. Scripts that
+use a mixed effects model fall back to `statsmodels` when `pymer4` is missing,
+and say so — but the fallback does not reproduce the p-values in the paper.
 
 ## Data
 

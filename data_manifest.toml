@@ -24,22 +24,61 @@
 #
 # Add one entry per folder as each figure is ported.
 
+# The next two entries cover the same folder with different sets of arrays: the
+# handful of example sessions that are drawn cell by cell need the full activity
+# matrix, every other session needs only its population coupling.  Their
+# `include` sets must stay disjoint, since each file is written once.
+
 [[dataset]]
 key = "example-raster-svca-2p"
 path = "spontaneous-movement-svca-somas/roi-pixel-zScoredRawSignal"
 include = ["TS021_2022-08-24_2_SVCA_spontaneous.npz",
-           "TS020_2022-07-04_3_SVCA_spontaneous.npz"]
-npz_keys = ["cell_activity", "motion_energy_zscored"]
-figures = ["1A", "1B"]
+           "TS020_2022-07-04_3_SVCA_spontaneous.npz",
+           "TS037_2023-07-15_3_SVCA_spontaneous.npz"]
+npz_keys = ["cell_activity", "motion_energy_zscored",
+            "movement_pop_coupling", "non_movement_pop_coupling",
+            "mouse_name", "exp_date", "exp_num", "genotype"]
+figures = ["1A", "1B", "2B", "2D", "2E", "2F"]
 description = """
-The two example sessions drawn in Figure 1A and 1B: soma activity during the
-spontaneous period (cells x 1.2 s time bins) and the simultaneous z-scored
-videographic motion energy.  The rest of each file -- SVCA projections,
-singular vectors, per-threshold population coupling -- is dropped here.
+The example sessions drawn cell by cell: soma activity during the spontaneous
+period (cells x 1.2 s time bins), the simultaneous z-scored videographic motion
+energy, and each cell's population coupling over movement and over stationary
+bins.  Figures 1A-B draw TS021 and TS020; Figure 2B/D draws TS021 and TS037.
+The rest of each file -- SVCA projections, singular vectors, per-threshold
+population coupling -- is dropped here.
 
-Figures 2 and 3 draw the SVCA spectra and population coupling from this same
-folder for every session; when those are ported, widen `include` and add the
-arrays they read to `npz_keys` rather than adding a second entry for the folder."""
+Figure 3 draws SVCA spectra from this same folder; when that is ported, add the
+arrays it reads to the `npz_keys` of both this entry and `pop-coupling-svca-2p`."""
+
+[[dataset]]
+key = "pop-coupling-svca-2p"
+path = "spontaneous-movement-svca-somas/roi-pixel-zScoredRawSignal"
+include = ["*.npz"]
+exclude = ["TS021_2022-08-24_2_SVCA_spontaneous.npz",
+           "TS020_2022-07-04_3_SVCA_spontaneous.npz",
+           "TS037_2023-07-15_3_SVCA_spontaneous.npz"]
+npz_keys = ["movement_pop_coupling", "non_movement_pop_coupling",
+            "mouse_name", "exp_date", "exp_num", "genotype"]
+figures = ["2E", "2F"]
+description = """
+Every remaining session, reduced to what the summary panels read: each cell's
+population coupling over movement and over stationary bins, and the session
+identifiers.  The activity matrices these were computed from are not needed
+outside the example panels, so they are dropped."""
+
+[[dataset]]
+key = "example-raster-svca-2p-divide-by-mean"
+path = "spontaneous-movement-svca-somas/roi-pixel-zScoredRawSignal/divide-by-mean/percentile-v5"
+include = ["TS035_2023-06-10_5_SVCA_spontaneous.npz",
+           "TS020_2022-07-05_3_SVCA_spontaneous.npz"]
+npz_keys = ["cell_activity", "motion_energy_zscored"]
+figures = ["2A", "2C"]
+description = """
+The two example sessions drawn in Figure 2A and 2C.  Same quantities as
+`example-raster-svca-2p`, but from the variant of the analysis that expresses
+motion energy as a multiple of its session mean rather than z-scoring it, which
+is what the '2X mean' scale bar in those panels refers to.  Different example
+sessions from Figure 1, and a different folder, so this is a separate entry."""
 
 [[dataset]]
 key = "movement-corr-2p"
