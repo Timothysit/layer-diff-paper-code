@@ -26,8 +26,13 @@
 
 # The next two entries cover the same folder with different sets of arrays: the
 # handful of example sessions that are drawn cell by cell need the full activity
-# matrix, every other session needs only its population coupling.  Their
-# `include` sets must stay disjoint, since each file is written once.
+# matrix, every other session needs only its summary arrays.  Their `include`
+# sets must stay disjoint, since each file is written once.
+#
+# Every entry below carries the same summary arrays -- population coupling, the
+# SVCA variance spectra, and the session identifiers -- because the summary
+# panels (2E, 2F, 3C-H) read every session in the folder, example or not.  The
+# example entries add the per-cell arrays their own panels draw on top of that.
 
 [[dataset]]
 key = "example-raster-svca-2p"
@@ -37,34 +42,58 @@ include = ["TS021_2022-08-24_2_SVCA_spontaneous.npz",
            "TS037_2023-07-15_3_SVCA_spontaneous.npz"]
 npz_keys = ["cell_activity", "motion_energy_zscored",
             "movement_pop_coupling", "non_movement_pop_coupling",
+            "sneur", "varneur",
+            "movement_sneur", "movement_varneur",
+            "non_movement_sneur", "non_movement_varneur",
             "mouse_name", "exp_date", "exp_num", "genotype"]
-figures = ["1A", "1B", "2B", "2D", "2E", "2F"]
+figures = ["1A", "1B", "2B", "2D", "2E", "2F", "3C", "3D", "3E", "3F", "3G", "3H"]
 description = """
-The example sessions drawn cell by cell: soma activity during the spontaneous
-period (cells x 1.2 s time bins), the simultaneous z-scored videographic motion
-energy, and each cell's population coupling over movement and over stationary
-bins.  Figures 1A-B draw TS021 and TS020; Figure 2B/D draws TS021 and TS037.
-The rest of each file -- SVCA projections, singular vectors, per-threshold
-population coupling -- is dropped here.
-
-Figure 3 draws SVCA spectra from this same folder; when that is ported, add the
-arrays it reads to the `npz_keys` of both this entry and `pop-coupling-svca-2p`."""
+The example sessions drawn cell by cell, plus the summary arrays every session
+carries: soma activity during the spontaneous period (cells x 1.2 s time bins)
+and the simultaneous z-scored videographic motion energy.  Figures 1A-B draw
+TS021 exp 2 and TS020 2022-07-04; Figure 2B/D draws TS021 exp 2 and TS037."""
 
 [[dataset]]
-key = "pop-coupling-svca-2p"
+key = "example-svc-traces-2p"
+path = "spontaneous-movement-svca-somas/roi-pixel-zScoredRawSignal"
+include = ["TS021_2022-08-24_1_SVCA_spontaneous.npz",
+           "TS020_2022-07-05_3_SVCA_spontaneous.npz"]
+npz_keys = ["non_movement_ntrain_SVC_projection",
+            "non_movement_ntest_SVC_projection", "non_movement_itest",
+            "movement_pop_coupling", "non_movement_pop_coupling",
+            "sneur", "varneur",
+            "movement_sneur", "movement_varneur",
+            "non_movement_sneur", "non_movement_varneur",
+            "mouse_name", "exp_date", "exp_num", "genotype"]
+figures = ["2E", "2F", "3B", "3C", "3D", "3E", "3F", "3G", "3H"]
+description = """
+The two example sessions whose SVC traces are drawn in Figure 3B, plus the
+summary arrays.  Adds the shared variance component projections of each half of
+the neurons over the stationary period, and the indices of the held-out testing
+bins those traces are drawn over."""
+
+[[dataset]]
+key = "svca-summary-2p"
 path = "spontaneous-movement-svca-somas/roi-pixel-zScoredRawSignal"
 include = ["*.npz"]
 exclude = ["TS021_2022-08-24_2_SVCA_spontaneous.npz",
            "TS020_2022-07-04_3_SVCA_spontaneous.npz",
-           "TS037_2023-07-15_3_SVCA_spontaneous.npz"]
+           "TS037_2023-07-15_3_SVCA_spontaneous.npz",
+           "TS021_2022-08-24_1_SVCA_spontaneous.npz",
+           "TS020_2022-07-05_3_SVCA_spontaneous.npz"]
 npz_keys = ["movement_pop_coupling", "non_movement_pop_coupling",
+            "sneur", "varneur",
+            "movement_sneur", "movement_varneur",
+            "non_movement_sneur", "non_movement_varneur",
             "mouse_name", "exp_date", "exp_num", "genotype"]
-figures = ["2E", "2F"]
+figures = ["2E", "2F", "3C", "3D", "3E", "3F", "3G", "3H"]
 description = """
 Every remaining session, reduced to what the summary panels read: each cell's
-population coupling over movement and over stationary bins, and the session
-identifiers.  The activity matrices these were computed from are not needed
-outside the example panels, so they are dropped."""
+population coupling over movement and over stationary bins, the reliable and
+total variance of each shared variance component (`sneur` and `varneur`) in
+each behavioural state, and the session identifiers.  The activity matrices and
+singular vectors these were computed from are not needed outside the example
+panels, so they are dropped."""
 
 [[dataset]]
 key = "example-raster-svca-2p-divide-by-mean"

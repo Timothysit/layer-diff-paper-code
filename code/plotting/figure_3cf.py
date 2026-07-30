@@ -1,0 +1,239 @@
+"""
+Figure 3C-F: SVCA variance spectra in L2/3 and L5.
+
+(C) Fraction of reliable variance carried by each shared variance component,
+    averaged over sessions, during stationary periods.  Shading is the standard
+    error across mice.
+(D) The same on log-log axes, with a power law fitted from the second component
+    onwards; the exponent alpha is the decay rate of the spectrum.
+(E, F) As (C, D), for movement periods.
+
+The first component carries much more variance in L2/3 than L5 during stationary
+periods, which is the sense in which L2/3 spontaneous activity is
+lower-dimensional.
+
+Inputs
+------
+spontaneous-movement-svca-somas/roi-pixel-zScoredRawSignal/*_SVCA_spontaneous.npz
+    One file per session: the reliable variance of each shared variance
+    component during movement (``movement_sneur``) and stationary
+    (``non_movement_sneur``) periods, plus the session identifiers.
+
+Usage
+-----
+    python -m plotting.figure_3cf
+"""
+
+import glob
+import os
+
+import matplotlib.pyplot as plt
+import numpy as np
+import sciplotlib.style as splstyle
+
+from . import config
+
+
+SVCA_FOLDER = config.data_path(
+    'spontaneous-movement-svca-somas', 'roi-pixel-zScoredRawSignal',
+)
+
+# Behavioural state -> the array holding that state's spectrum, and the panel
+# titles used in the paper
+STATES = [
+    ('Stationary', 'non_movement_sneur'),
+    ('Movement', 'movement_sneur'),
+]
+
+Y_LABEL = 'Fraction variance within\nspontaneous subspace'
+
+# Where each power-law exponent is written, in axes coordinates
+ALPHA_TEXT_Y = {'camkii': 0.775, 'rbp4': 0.7}
+
+# The L5 power law drawn in the published Figure 3F is the fit to the L5
+# *stationary* spectrum, not the movement one: the list of spectra to fit in the
+# original notebook repeats `rbp4_non_movement_sneur_vals_mean` where it means
+# `rbp4_movement_sneur_vals_mean`, so the stationary curve is fitted twice.  That
+# is why alpha = 1.27 appears for L5 in both panels.  Set this to False to fit
+# each panel's own spectrum instead, which gives 1.22 for L5 during movement.
+# The printout reports both values whichever way this is set.
+REPRODUCE_PUBLISHED_L5_MOVEMENT_FIT = True
+
+
+def get_powerlaw(spectrum, trange):
+    """
+    Weighted least squares fit of a power law to a variance spectrum.
+
+    Ported from neuropop's ``dimensionality.get_powerlaw``: fits
+    ``log(spectrum) = -alpha * log(rank) + c`` over ``trange``, weighting each
+    rank by 1/rank so the fit is not dominated by the long tail, and evaluates
+    the fitted law over every rank.
+    """
+    trange = np.asarray(trange).astype(int) + 1
+    y = np.log(np.abs(spectrum))[np.arange(len(trange))][:, np.newaxis]
+    weights = 1.0 / trange.astype(np.float64)[:, np.newaxis]
+    design = np.concatenate(
+        (-np.log(trange)[:, np.newaxis], np.ones((trange.size, 1))), axis=1)
+    coefs = np.linalg.solve(design.T @ (design * weights),
+                            (weights * design).T @ y).flatten()
+
+    all_ranks = np.arange(0, spectrum.size).astype(int) + 1
+    all_design = np.concatenate(
+        (-np.log(all_ranks)[:, np.newaxis], np.ones((spectrum.size, 1))),
+        axis=1)
+    return coefs[0], np.exp((all_design * coefs).sum(axis=1))
+
+
+def load_spectra():
+    """
+    Read every session's SVCA variance spectra.
+
+    Returns ``spectra[genotype][state]`` as a (sessions x components) array of
+    spectra each normalised to sum to 1, and the number of mice per genotype.
+    """
+    paths = sorted(glob.glob(os.path.join(SVCA_FOLDER, '*.npz')))
+    if len(paths) == 0:
+        raise FileNotFoundError(
+            'No SVCA files found in %s\n'
+            'Download the analysis intermediates from figshare and unpack them '
+            'into %s, or point LAYER_DIFF_DATA at your copy.'
+            % (SVCA_FOLDER, config.DATA_ROOT))
+
+    spectra = {g: {state: [] for state, _ in STATES}
+               for g in config.GENOTYPE_ORDER}
+    mice = {g: set() for g in config.GENOTYPE_ORDER}
+
+    for path in paths:
+        with np.load(path) as data:
+            genotype = str(data['genotype'])
+            mice[genotype].add(str(data['mouse_name']))
+            for state, key in STATES:
+                spectrum = data[key]
+                spectra[genotype][state].append(spectrum / np.sum(spectrum))
+
+    for genotype in spectra:
+        for state in spectra[genotype]:
+            spectra[genotype][state] = np.array(spectra[genotype][state])
+
+    for genotype in config.GENOTYPE_ORDER:
+        print('%s: %d sessions, %d mice'
+              % (config.GENOTYPE_TO_LAYER[genotype],
+                 len(spectra[genotype][STATES[0][0]]), len(mice[genotype])))
+
+    return spectra, {g: len(m) for g, m in mice.items()}
+
+
+def mean_and_sem(session_spectra, n_mice):
+    """
+    Mean spectrum over sessions, and its error bar.
+
+    The error bar is the standard deviation over sessions divided by the square
+    root of the number of *mice*, which is what the figure legend calls the
+    standard error of the mean across mice.
+    """
+    return (np.mean(session_spectra, axis=0),
+            np.std(session_spectra, axis=0) / np.sqrt(n_mice))
+
+
+def plot_panels_ce(spectra, n_mice, save=True):
+    """Panels C and E: the spectra on a linear y axis."""
+    with plt.style.context(splstyle.get_style('nature-reviews')):
+        plt.rcParams['svg.fonttype'] = 'none'
+
+        fig, axs = plt.subplots(1, 2, sharey=True)
+        fig.set_size_inches(6, 3)
+
+        for ax, (state, _) in zip(axs, STATES):
+            for genotype in config.GENOTYPE_ORDER:
+                mean, sem = mean_and_sem(spectra[genotype][state],
+                                         n_mice[genotype])
+                dims = np.arange(1, len(mean) + 1)
+                color = config.GENOTYPE_COLORS[genotype]
+
+                ax.plot(dims, mean, color=color)
+                ax.fill_between(dims, mean - sem, mean + sem, color=color,
+                                alpha=0.3, lw=0)
+
+                print('Figure 3%s %s: first component carries %.1f%% of variance'
+                      % ('C' if state == 'Stationary' else 'E',
+                         config.GENOTYPE_TO_LAYER[genotype], mean[0] * 100))
+
+            ax.set_title(state, size=11)
+            ax.set_xlabel('Spontaneous dimension', size=11)
+            ax.set_xscale('log')
+
+        axs[0].set_ylabel(Y_LABEL, size=11)
+
+    if save:
+        config.save_fig(fig, name='figure_3ce_svca_spectra',
+                        subfolder='figure_3')
+
+    return fig
+
+
+def plot_panels_df(spectra, n_mice, save=True):
+    """Panels D and F: the same spectra on log-log axes, with power-law fits."""
+    with plt.style.context(splstyle.get_style('nature-reviews')):
+        plt.rcParams['svg.fonttype'] = 'none'
+
+        fig, axs = plt.subplots(1, 2, sharex=True, sharey=True)
+        fig.set_size_inches(6, 3)
+
+        for ax, (state, _) in zip(axs, STATES):
+            for genotype in config.GENOTYPE_ORDER:
+                mean, sem = mean_and_sem(spectra[genotype][state],
+                                         n_mice[genotype])
+                dims = np.arange(1, len(mean) + 1)
+                color = config.GENOTYPE_COLORS[genotype]
+
+                ax.scatter(dims, mean, color=color, s=10, alpha=0.8, lw=0)
+                # The error band starts at the second component, which is where
+                # the power law is fitted from
+                ax.fill_between(dims[1:], mean[1:] - sem[1:], mean[1:] + sem[1:],
+                                color=color, alpha=0.15, lw=0)
+
+                fitted_state = state
+                if (REPRODUCE_PUBLISHED_L5_MOVEMENT_FIT
+                        and genotype == 'rbp4' and state == 'Movement'):
+                    fitted_state = 'Stationary'
+                fitted_mean, _ = mean_and_sem(spectra[genotype][fitted_state],
+                                              n_mice[genotype])
+
+                tail = fitted_mean[1:]
+                alpha, y_pred = get_powerlaw(tail, np.arange(0, len(tail)))
+                ax.plot(np.arange(1, len(tail)), y_pred[1:], color=color)
+                ax.text(0.7, ALPHA_TEXT_Y[genotype],
+                        r'$\alpha = %.2f$' % alpha, color=color,
+                        transform=ax.transAxes)
+
+                own_alpha, _ = get_powerlaw(mean[1:], np.arange(0, len(mean) - 1))
+                note = ('' if fitted_state == state
+                        else '  [drawn from the %s spectrum; this panel'
+                             "'s own alpha is %.2f]" % (fitted_state.lower(),
+                                                        own_alpha))
+                print('Figure 3%s %s: alpha = %.4f%s'
+                      % ('D' if state == 'Stationary' else 'F',
+                         config.GENOTYPE_TO_LAYER[genotype], alpha, note))
+
+            ax.set_title(state, size=11)
+            ax.set_xlabel('Spontaneous dimension', size=11)
+
+        axs[0].set_ylabel(Y_LABEL, size=11)
+        axs[0].set_xscale('log')
+        axs[0].set_yscale('log')
+
+    if save:
+        config.save_fig(fig, name='figure_3df_svca_spectra_loglog',
+                        subfolder='figure_3')
+
+    return fig
+
+
+def main():
+    spectra, n_mice = load_spectra()
+    plot_panels_ce(spectra, n_mice)
+    plot_panels_df(spectra, n_mice)
+
+
+if __name__ == '__main__':
+    main()
