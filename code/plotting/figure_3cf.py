@@ -51,6 +51,14 @@ Y_LABEL = 'Fraction variance within\nspontaneous subspace'
 # Labelled decades on the log-log panels, as in the published version
 Y_TICKS = [1e-1, 1e-3, 1e-5]
 
+# On the log axes of D and F the lower edge of the error band, mean - s.e.m.,
+# falls to zero or below at many components -- 37 of 100 for L2/3 during
+# movement -- and a log axis cannot draw those, so the band breaks into spikes.
+# The lower edge is therefore held at this fraction of the mean, which keeps the
+# band a continuous ribbon at the cost of understating the error where it is
+# clipped.  Set to None to draw the unclipped band.
+BAND_FLOOR_FRACTION = 0.1
+
 # Order the layers are drawn in: L5 last, so its points and fit sit on top of
 # L2/3 where the two overlap.  Within each panel the original draws every layer's
 # points, then every layer's error band over them, then every layer's fit, so
@@ -216,7 +224,22 @@ def plot_panels_df(spectra, n_mice, reproduce_published=True, save=True):
             # component, which is where the power law is fitted from.
             for genotype in DRAW_ORDER:
                 mean, sem = stats[genotype]
-                ax.fill_between(dims[1:], mean[1:] - sem[1:], mean[1:] + sem[1:],
+                lower = mean - sem
+                # Components whose mean is itself non-positive cannot be drawn
+                # on a log axis at all, so the ribbon is broken there rather
+                # than plunging off the bottom of the panel.
+                drawable = mean > 0
+                if BAND_FLOOR_FRACTION is not None:
+                    floor = np.where(drawable, mean * BAND_FLOOR_FRACTION, 0.0)
+                    n_clipped = int(np.sum(drawable[1:] & (lower[1:] < floor[1:])))
+                    lower = np.where(drawable, np.maximum(lower, floor), np.nan)
+                    print('  %s %s: band clipped at %g of the mean for %d of %d '
+                          'components, undrawable at %d'
+                          % (state, config.GENOTYPE_TO_LAYER[genotype],
+                             BAND_FLOOR_FRACTION, n_clipped, len(dims) - 1,
+                             int(np.sum(~drawable[1:]))))
+                ax.fill_between(dims[1:], lower[1:], (mean + sem)[1:],
+                                where=drawable[1:],
                                 color=config.GENOTYPE_COLORS[genotype],
                                 alpha=0.15, lw=0)
 
