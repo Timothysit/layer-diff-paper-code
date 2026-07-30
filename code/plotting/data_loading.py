@@ -36,7 +36,11 @@ def load_csv_folder(folder, exclude_plane_files=True, drop_plane_zero=True):
     if exclude_plane_files:
         paths = [x for x in paths if 'plane' not in os.path.basename(x)]
     if len(paths) == 0:
-        raise FileNotFoundError('No csv files found in %s' % folder)
+        raise FileNotFoundError(
+            'No csv files found in %s\n'
+            'Download the analysis intermediates from figshare and unpack them '
+            'into %s, or point LAYER_DIFF_DATA at your copy.'
+            % (folder, config.DATA_ROOT))
 
     df = pd.concat([pd.read_csv(x) for x in paths])
     if drop_plane_zero and 'Plane' in df.columns:

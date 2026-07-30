@@ -10,11 +10,18 @@ figures/
 CLAUDE.local.md
 .context/
 
+# Environment (uv.lock is committed, the environment itself is not)
+.venv/
+
+# Downloaded analysis intermediates (from figshare); locally a symlink
+/data
+
 # Data
 *.nc
 *.npy
 *.mat
 *.pkl
+*.csv
 
 .DS_Store
 .idea/

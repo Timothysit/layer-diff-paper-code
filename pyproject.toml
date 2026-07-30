@@ -1,0 +1,30 @@
+[project]
+name = "layer-diff-paper-code"
+version = "0.1.0"
+description = "Figure code for Sit et al., layer differences in movement and visual responses in visual cortex"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=1.5",
+    "xarray>=2022.11",
+    "matplotlib>=3.7",
+    "scikit-learn>=1.3",
+    "statsmodels>=0.14",
+    "tqdm>=4.65",
+    # Plot styling (https://github.com/Timothysit/sciplotlib)
+    "sciplotlib>=0.0.7",
+]
+
+[dependency-groups]
+# Linear mixed effects models, used by a handful of panels.
+# Needs a working R installation with lme4; install with `uv sync --group lme`.
+lme = [
+    "pymer4>=0.8",
+]
+
+[tool.uv]
+# `code/` is a plain source directory, not an installable package, so there is
+# nothing to build here -- uv only manages the environment.
+package = false

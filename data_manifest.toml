@@ -1,0 +1,55 @@
+# Data manifest
+# =============
+#
+# Every folder of pre-computed analysis intermediates that the figure scripts
+# read, and which figure panels read it.  `scripts/stage_data.py` uses this to
+# copy just those files out of the full analysis output tree into the archive
+# that is uploaded to figshare, so the published dataset stays small.
+#
+# Fields
+# ------
+# key         short identifier, used by --datasets
+# path        path relative to both the source tree and the staged data root
+# include     filename glob(s) to copy       (default ["*"])
+# exclude     filename glob(s) to skip       (default [])
+# recursive   also descend into subfolders   (default false)
+# figures     panels that need this folder
+# description what the files contain
+# npz_keys    for .npz files, publish only these arrays and drop the rest
+# keep_whole  filename glob(s) exempt from npz_keys, published in full -- the
+#             example sessions whose raw traces a panel actually draws
+#
+# Entries are not recursive by default, which is what leaves the `archive/` and
+# `backup/` subfolders of superseded runs out of the published dataset.
+#
+# Add one entry per folder as each figure is ported.
+
+[[dataset]]
+key = "movement-corr-2p"
+path = "single-roi-pixel-movement-corr/zScoredRawSignalWindowed/w_motionEnergy/include_baseline/useCoord"
+include = ["*.csv"]
+figures = ["1C", "1D"]
+description = """
+One csv per session, one row per ROI: Pearson correlation of the ROI's
+z-scored raw fluorescence with videographic motion energy during the
+spontaneous (gray-screen) period, and its p-value."""
+
+[[dataset]]
+key = "roi-depth-2p"
+path = "single-roi-pixel-use-coord-zScoredRawSignal-aud-vid-corr"
+include = ["*.csv"]
+exclude = ["*plane*.csv"]
+figures = ["1C", "1D"]
+description = """
+One csv per session, one row per ROI, carrying each ROI's depth below the
+cortical surface.  The per-plane variants of these files (`*_plane_*.csv`)
+duplicate the same rows and are not read by the plotting code."""
+
+[[dataset]]
+key = "noise-level-2p"
+path = "single-roi-noise-level/use_coord"
+include = ["*.csv"]
+figures = ["1C", "1D"]
+description = """
+One csv per imaging plane, one row per ROI: Suite2p-derived imaging noise
+level and baseline fluorescence, used to exclude poorly-imaged cells."""

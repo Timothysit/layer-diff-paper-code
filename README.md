@@ -18,22 +18,56 @@ code/
     ...
   analysis/          scripts that turn raw recordings into the intermediates
                      consumed by code/plotting
+scripts/
+  stage_data.py      assembles the published dataset from the analysis output
+data/                analysis intermediates (downloaded, git-ignored)
 figures/             generated output (git-ignored)
+data_manifest.toml   what the dataset holds and which panels read each part
 ```
 
 Each `figure_*.py` script is self-contained: it loads the pre-computed analysis
 intermediates it needs, runs the statistics reported in the paper, and writes the
 panel to `figures/`.
 
+## Installation
+
+The environment is managed with [uv](https://docs.astral.sh/uv/):
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh   # if you don't have uv already
+uv sync
+```
+
+`uv sync` builds `.venv` from the pinned versions in `uv.lock`. A few panels fit
+linear mixed effects models with `pymer4`, which additionally needs R with `lme4`
+installed; add those with `uv sync --group lme`.
+
 ## Data
 
 The plotting scripts read pre-computed intermediates (per-ROI correlation tables,
-SVCA / cvPCA outputs, and so on) rather than raw recordings. Point the scripts at
-your copy of these files with:
+SVCA / cvPCA outputs, and so on) rather than raw recordings. Download them from
+figshare (DOI: TBD) and unpack the archive into `data/` at the root of this
+repository, so the layout is:
+
+```
+data/
+  single-roi-pixel-movement-corr/...
+  single-roi-noise-level/...
+  ...
+```
+
+To keep the data elsewhere, point `LAYER_DIFF_DATA` at it:
 
 ```bash
-export LAYER_DIFF_DATA=/path/to/analysis-intermediates
+export LAYER_DIFF_DATA=/path/to/downloaded/data
 export LAYER_DIFF_FIGS=/path/to/figure/output   # optional, defaults to ./figures
+```
+
+`data_manifest.toml` describes every folder in the archive and lists the figure
+panels that read it. To check a download is complete:
+
+```bash
+uv run python scripts/stage_data.py --check
 ```
 
 ## Usage
@@ -42,17 +76,11 @@ Run a panel script as a module from the `code/` directory:
 
 ```bash
 cd code
-python -m plotting.figure_1cd
+uv run python -m plotting.figure_1cd
 ```
 
 Each script prints the test statistics reported in the corresponding figure
 legend, and saves `.png` and `.svg` versions of the panel.
-
-## Installation
-
-```bash
-pip install -r requirements.txt
-```
 
 ## Recordings
 

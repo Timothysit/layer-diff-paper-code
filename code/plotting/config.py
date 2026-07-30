@@ -2,10 +2,11 @@
 Shared configuration for all figure-plotting scripts.
 
 Paths point at the pre-computed analysis intermediates (csv / npy / pkl files)
-produced by the scripts in ``code/analysis``.  Override the root by setting the
-``LAYER_DIFF_DATA`` environment variable, e.g.
+produced by the scripts in ``code/analysis`` and published on figshare.  They
+are expected in ``<repo>/data``; override that with the ``LAYER_DIFF_DATA``
+environment variable, e.g.
 
-    export LAYER_DIFF_DATA=/path/to/filmworld-analysis
+    export LAYER_DIFF_DATA=/path/to/downloaded/data
 
 Figures are written to ``LAYER_DIFF_FIGS`` (default: ``<repo>/figures``).
 """
@@ -18,7 +19,7 @@ import os
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-DATA_ROOT = os.environ.get('LAYER_DIFF_DATA', '/home/timothysit/filmworld-analysis')
+DATA_ROOT = os.environ.get('LAYER_DIFF_DATA', os.path.join(REPO_ROOT, 'data'))
 FIG_ROOT = os.environ.get('LAYER_DIFF_FIGS', os.path.join(REPO_ROOT, 'figures'))
 
 FIG_EXTS = ['.png', '.svg']
