@@ -30,9 +30,9 @@ path = "spontaneous-movement-svca-somas/roi-pixel-zScoredRawSignal"
 include = ["TS021_2022-08-24_2_SVCA_spontaneous.npz",
            "TS020_2022-07-04_3_SVCA_spontaneous.npz"]
 npz_keys = ["cell_activity", "motion_energy_zscored"]
-figures = ["1A"]
+figures = ["1A", "1B"]
 description = """
-The two example sessions drawn in Figure 1A: soma activity during the
+The two example sessions drawn in Figure 1A and 1B: soma activity during the
 spontaneous period (cells x 1.2 s time bins) and the simultaneous z-scored
 videographic motion energy.  The rest of each file -- SVCA projections,
 singular vectors, per-threshold population coupling -- is dropped here.

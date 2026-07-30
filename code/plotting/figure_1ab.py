@@ -1,14 +1,17 @@
 """
-Figure 1A: example spontaneous activity in L2/3 and L5, with movement.
+Figure 1A-B: movement correlations in one example L2/3 and one example L5 session.
 
-Each of the two rows shows one example recording session: videographic motion
-energy as a black trace, the population activity as a pseudocolour raster with
-cells ordered vertically by their correlation with motion energy, and -- to the
-right of the raster, on the same vertical axis -- the correlation itself, so the
-curve reads as the distribution of movement correlations in that session.
+(A) Two rows, one per example session: videographic motion energy as a black
+    trace, the population activity as a pseudocolour raster with cells ordered
+    vertically by their correlation with motion energy, and -- to the right of
+    the raster, on the same vertical axis -- the correlation itself, so the
+    curve reads as the distribution of movement correlations in that session.
+(B) The same two distributions drawn as histograms, with a triangle marking each
+    session's mean movement correlation.
 
-Correlations are computed over the whole spontaneous (gray-screen) period; the
-raster shows a 200-bin (240 s) segment of it.
+Both panels use the same per-cell correlations, computed over the whole
+spontaneous (gray-screen) period; the raster in (A) shows a 200-bin (240 s)
+segment of it.
 
 Inputs
 ------
@@ -20,7 +23,7 @@ spontaneous-movement-svca-somas/roi-pixel-zScoredRawSignal/*_SVCA_spontaneous.np
 
 Usage
 -----
-    python -m plotting.figure_1a
+    python -m plotting.figure_1ab
 """
 
 import os
@@ -50,6 +53,7 @@ EXAMPLES = [
         label_y=0.60,
         motion_scalebar_y=0.825,
         cell_scalebar_y=0.525,
+        label_offset=0,
     ),
     dict(
         session='TS020_2022-07-04_3',
@@ -59,6 +63,7 @@ EXAMPLES = [
         label_y=0.25,
         motion_scalebar_y=0.445,
         cell_scalebar_y=0.17,
+        label_offset=0.05,  # nudged clear of the L2/3 label
     ),
 ]
 
@@ -68,6 +73,9 @@ SCALEBAR_BINS = 20          # length of the time scale bar, ie. 24 s
 SCALEBAR_CELLS = 300        # length of the cell-count scale bar
 GAUSSIAN_SIGMAS = [2, 0.5]  # smoothing of the raster image, (cells, time)
 VMIN, VMAX = -2, 2          # colour limits of the raster, in units of z-score
+
+CORR_BINS = np.linspace(-0.2, 0.5, 50)  # histogram bins of panel B
+TRIANGLE_Y = 0.10                       # height of the mean markers in panel B
 
 
 def vcorrcoef(activity, movement):
@@ -82,25 +90,35 @@ def vcorrcoef(activity, movement):
     return numerator / denominator
 
 
-def load_example(session):
+def load_examples():
     """
-    Load one example session's spontaneous activity and movement.
-
-    Returns the activity z-scored per cell over the spontaneous period, the
-    z-scored motion energy, and the correlation of each cell with it.
+    Load both example sessions, as the entries of ``EXAMPLES`` with the session's
+    activity (z-scored per cell over the spontaneous period), its z-scored motion
+    energy, and each cell's correlation with that movement added.
     """
-    path = os.path.join(SVCA_FOLDER, '%s_SVCA_spontaneous.npz' % session)
-    with np.load(path) as data:
-        activity = data['cell_activity']
-        motion_energy = data['motion_energy_zscored'].flatten()
+    examples = []
+    for example in EXAMPLES:
+        path = os.path.join(
+            SVCA_FOLDER, '%s_SVCA_spontaneous.npz' % example['session'])
+        with np.load(path) as data:
+            activity = data['cell_activity']
+            motion_energy = data['motion_energy_zscored'].flatten()
 
-    activity = ((activity - np.mean(activity, axis=1).reshape(-1, 1))
-                / np.std(activity, axis=1).reshape(-1, 1))
+        activity = ((activity - np.mean(activity, axis=1).reshape(-1, 1))
+                    / np.std(activity, axis=1).reshape(-1, 1))
+        corr = vcorrcoef(activity, motion_energy)
 
-    return activity, motion_energy, vcorrcoef(activity, motion_energy)
+        print('%s (%s): %d cells, mean r = %.4f'
+              % (example['label'], example['session'], len(corr),
+                 np.nanmean(corr)))
+
+        examples.append(dict(example, activity=activity,
+                             motion_energy=motion_energy, corr=corr))
+
+    return examples
 
 
-def plot_figure(save=True):
+def plot_panel_a(examples, save=True):
     with plt.style.context(splstyle.get_style('nature-reviews')):
         # Keep text as text in the svg, so the panel stays editable on assembly
         plt.rcParams['svg.fonttype'] = 'none'
@@ -114,8 +132,10 @@ def plot_figure(save=True):
         row_gs = [(0, slice(1, 4)), (4, slice(5, 8))]
         raster_axs, corr_axs = [], []
 
-        for example, (motion_row, raster_rows) in zip(EXAMPLES, row_gs):
-            activity, motion_energy, corr = load_example(example['session'])
+        for example, (motion_row, raster_rows) in zip(examples, row_gs):
+            activity = example['activity']
+            motion_energy = example['motion_energy']
+            corr = example['corr']
             sort_idx = np.argsort(corr)[::-1]
             num_cell = np.shape(activity)[0]
 
@@ -172,10 +192,6 @@ def plot_figure(save=True):
                     axesA=raster_ax, axesB=corr_ax,
                     color='gray', linestyle=':', lw=1))
 
-            print('%s (%s): %d cells, mean r = %.4f'
-                  % (example['label'], example['session'], num_cell,
-                     np.mean(corr)))
-
             raster_axs.append(raster_ax)
             corr_axs.append(corr_ax)
 
@@ -207,8 +223,44 @@ def plot_figure(save=True):
     return fig
 
 
+def plot_panel_b(examples, save=True):
+    """Histograms of the same two sessions' movement correlations."""
+    with plt.style.context(splstyle.get_style('nature-reviews')):
+        plt.rcParams['svg.fonttype'] = 'none'
+
+        fig, ax = plt.subplots()
+        fig.set_size_inches(4, 4)
+
+        for example in examples:
+            corr = example['corr']
+            counts, _ = np.histogram(corr, bins=CORR_BINS)
+            color = config.GENOTYPE_COLORS[example['genotype']]
+
+            # Plotted against the upper edge of each bin, as in the paper
+            ax.plot(CORR_BINS[1:], counts / len(corr), color=color)
+
+            # A triangle at the session's mean correlation, labelled above it
+            mean_corr = np.nanmean(corr)
+            ax.scatter(mean_corr, TRIANGLE_Y, color=color, s=30, marker='v')
+            ax.text(mean_corr + example['label_offset'], TRIANGLE_Y + 0.003,
+                    config.GENOTYPE_TO_LAYER[example['genotype']], color=color,
+                    size=11, ha='center', va='bottom')
+
+        ax.axvline(0, linestyle='--', zorder=-5, lw=1, color='gray', ymax=0.95)
+        ax.set_ylabel('Proportion of cells', size=12)
+        ax.set_xlabel('Movement correlation', size=11)
+
+    if save:
+        config.save_fig(fig, name='figure_1b_movement_corr_histogram',
+                        subfolder='figure_1')
+
+    return fig
+
+
 def main():
-    plot_figure()
+    examples = load_examples()
+    plot_panel_a(examples)
+    plot_panel_b(examples)
 
 
 if __name__ == '__main__':
