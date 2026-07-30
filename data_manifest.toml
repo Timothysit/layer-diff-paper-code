@@ -25,6 +25,23 @@
 # Add one entry per folder as each figure is ported.
 
 [[dataset]]
+key = "example-raster-svca-2p"
+path = "spontaneous-movement-svca-somas/roi-pixel-zScoredRawSignal"
+include = ["TS021_2022-08-24_2_SVCA_spontaneous.npz",
+           "TS020_2022-07-04_3_SVCA_spontaneous.npz"]
+npz_keys = ["cell_activity", "motion_energy_zscored"]
+figures = ["1A"]
+description = """
+The two example sessions drawn in Figure 1A: soma activity during the
+spontaneous period (cells x 1.2 s time bins) and the simultaneous z-scored
+videographic motion energy.  The rest of each file -- SVCA projections,
+singular vectors, per-threshold population coupling -- is dropped here.
+
+Figures 2 and 3 draw the SVCA spectra and population coupling from this same
+folder for every session; when those are ported, widen `include` and add the
+arrays they read to `npz_keys` rather than adding a second entry for the folder."""
+
+[[dataset]]
 key = "movement-corr-2p"
 path = "single-roi-pixel-movement-corr/zScoredRawSignalWindowed/w_motionEnergy/include_baseline/useCoord"
 include = ["*.csv"]
