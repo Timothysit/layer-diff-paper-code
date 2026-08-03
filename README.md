@@ -60,6 +60,21 @@ are on R 4.4 or newer you can relax that pin in `pyproject.toml`. Scripts that
 use a mixed effects model fall back to `statsmodels` when `pymer4` is missing,
 and say so — but the fallback does not reproduce the p-values in the paper.
 
+If Anaconda is ahead of `/usr` on your `PATH`, its `libstdc++` shadows the
+system one and importing `pymer4` fails with `GLIBCXX_3.4.30 not found` while
+loading `libR.so`. Preloading the system library gets around it:
+
+```bash
+LD_PRELOAD=/lib/x86_64-linux-gnu/libstdc++.so.6 uv run python -m plotting.figure_2ef
+```
+
+One script in `code/analysis` orders neurons with Rastermap, which nothing else
+needs and which is not required to redraw any panel:
+
+```bash
+uv sync --group raster
+```
+
 ## Data
 
 The plotting scripts read pre-computed intermediates (per-ROI correlation tables,

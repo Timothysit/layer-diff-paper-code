@@ -325,3 +325,38 @@ description = """
 Observed, predicted and time-shifted-prediction motion energy traces for the two
 example recordings of panels A and B, produced by re-running the regression on
 the raw recordings."""
+
+# The entries below come from a second analysis tree, the notebooks of
+# `multisensory-integration` writing into `Dropbox/layerDiffPaperData`, rather
+# than from the `filmworld-analysis` output that `--source` defaults to.  They
+# are marked `generated_by` for the same reason `twop-vis-response` is: nothing
+# is copied for them, and `--check` only verifies that they are present.
+[[dataset]]
+key = "ephys-firing-rate"
+path = "ephys-firing-rate"
+include = ["*.csv"]
+generated_by = "code/analysis/extract_ephys_firing_rate_table.py"
+figures = ["S8A", "S8B", "S8C", "S8D", "S8E", "S8F", "S8G", "S8H", "S8I"]
+description = """
+Three tables reduced from the raw Neuropixels recordings.
+`ephys_unit_metrics.csv` has one row per unit: its firing rate during the
+stationary and the movement parts of the spontaneous period, its correlation
+with movement, and its several video responses.
+`ephys_movement_corr_per_time_bin.csv` recomputes that correlation at each of
+seven bin widths, which is what panels E and F are drawn from.
+`twop_cell_counts.csv` counts the cells of each two-photon session, for the
+right-hand half of panel B; it is the one table not derived from the
+Neuropixels data, and is counted off the per-cell sparsity tables.
+
+Reduced from about 6 GB of spike times, which are not part of this dataset."""
+
+[[dataset]]
+key = "ephys-stim-variance"
+path = "ephys_stimRelatedVariance"
+include = ["*.csv"]
+generated_by = "the ephys stimulus-variance analysis in multisensory-integration"
+figures = ["S8J"]
+description = """
+One csv per Neuropixels recording, one row per unit per bin width: the
+stimulus-related and stimulus-independent variance, with a layer label already
+assigned.  Panel J draws the stimulus-related half."""
