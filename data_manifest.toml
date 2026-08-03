@@ -468,3 +468,21 @@ from 10 to 750 cells, fifty draws each, at zero time shift only.
 
 Ten components, not the forty behind panels C to F, and a separate folder from
 them.  Panel H is the only panel that reads it."""
+
+[[dataset]]
+key = "pop-coupling-shift"
+path = "pop-coupling-shift"
+include = ["*.csv", "*.npz"]
+generated_by = "code/analysis/extract_pop_coupling_shifts.py"
+figures = ["S2A", "S2B"]
+description = """
+The linear-shift test applied to population coupling.
+`pop_coupling_shift_summary.csv` has one row per session per shift per state:
+the coupling averaged over the cells of that session, which is all panel B
+reads.  Beside it are the two example sessions panel A draws cell by cell, as
+cells x shifts matrices with the cells already sorted by their zero-shift value.
+
+Reduced from 270 MB of per-cell matrices to 13 MB, since only the two example
+sessions are ever drawn cell by cell.  Those matrices live in
+`twop-SVCA-data/shuffled` under `layerDiffPaperData`, not under the paper
+folder, so check selective sync if they appear to be missing."""
