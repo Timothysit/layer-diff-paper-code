@@ -608,3 +608,39 @@ response as post-stimulus minus pre-stimulus activity, and the unit's depth
 relative to the layer 4 boundary.
 
 This is the folder panel C is drawn from, not its `_rawFR` sibling."""
+
+[[dataset]]
+key = "noise-level-2p-full-roi"
+path = "single-roi-noise-level"
+include = ["*roi_noise_level.csv"]
+figures = ["S7C", "S7D"]
+description = """
+One csv per imaging plane, one row per ROI: the imaging noise level and the soma
+area, for the full Suite2p ROI rather than the central-four-pixel readout.
+
+`CellSize` is what panels C and D plot against; it is absent from the analysis
+that the movement panels read, which is why this folder is published as well as
+`single-roi-noise-level/use_coord`."""
+
+[[dataset]]
+key = "movement-corr-2p-no-use-coord"
+path = "single-roi-pixel-movement-corr/zScoredRawSignalWindowed/w_motionEnergy/include_baseline"
+include = ["*.csv"]
+figures = ["S7J"]
+description = """
+One csv per session, one row per ROI: the correlation of the ROI's z-scored raw
+fluorescence with videographic motion energy during the spontaneous period.
+
+The extraction *without* `use_coord`, to match the sound-response table it is
+aligned onto positionally.  Its `useCoord` subfolder, which the movement panels
+of Figure 1 read, is a separate entry."""
+
+[[dataset]]
+key = "vis-response-2p"
+path = "video-response-pos-vs-neg/vis-component/use_coord"
+include = ["*.csv"]
+figures = ["S7K"]
+description = """
+One csv per session, one row per ROI per video: the visual response relative to
+baseline, as post-stimulus minus pre-stimulus activity.  Already restricted to
+the somata of each mouse line, which is why panel K applies no depth window."""
