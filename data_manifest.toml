@@ -580,3 +580,31 @@ movement of the test-rig session with and without the background sound.
 
 Reduced from over 2 GB: two imaging datasets on the lab server, a 1.5 GB face
 video, and a 400 MB recording of the microscope's background noise."""
+
+[[dataset]]
+key = "npx-vis-response"
+path = "npx-vis-response"
+include = ["*.npz"]
+generated_by = "code/analysis/extract_npx_vis_response.py"
+figures = ["S6A", "S6B"]
+description = """
+The two layer rasters of the video response, units x time with the units already
+sorted, and each unit's post-minus-pre-onset response, in both of the stored
+quantifications: raw firing rate and z-scored.
+
+Panel A is published from the raw firing rate and panel B from the z-scored
+rate, and the two disagree about which layer responds more; see the note in
+code/plotting/figure_s6.py.  Reduced from 95 MB of per-recording
+decompositions."""
+
+[[dataset]]
+key = "npx-vis-response-per-unit"
+path = "neuropixel-filmworld/post_minus_pre_stim_activity_vid_component"
+include = ["*.csv"]
+figures = ["S6C"]
+description = """
+One csv per Neuropixels recording, one row per unit: the z-scored video onset
+response as post-stimulus minus pre-stimulus activity, and the unit's depth
+relative to the layer 4 boundary.
+
+This is the folder panel C is drawn from, not its `_rawFR` sibling."""
