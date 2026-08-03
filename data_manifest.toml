@@ -205,3 +205,18 @@ and `noise`, the imaging noise level.
 Written by the upstream analysis repository rather than copied out of the
 analysis tree, so `stage_data.py` only checks that it is present.  The raw
 `*_regression_roi_pixel.npz` files it is computed from are not published."""
+
+[[dataset]]
+key = "vis-spont-overlap-weights-2p"
+path = "SVC_stim_response_overlap"
+include = ["*.npz"]
+npz_keys = ["movement_SVC1_weights", "non_movement_SVC1_weights", "genotype"]
+figures = ["5G", "5H"]
+description = """
+Per-session weights of every cell on the first dimension of the subspace shared
+between spontaneous and visual activity, for the insets of Figure 5G and 5H.
+The cosine similarities and cvPC weights stored beside them are not read.
+
+Note: 33 sessions, not 34 -- TS035 2023-06-10 exp 5 has no npz here -- and the
+files date from November 2024, whereas the published inset was made in June
+2025.  See the caveat in code/plotting/figure_5gh_inset.py."""
