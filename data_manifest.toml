@@ -241,3 +241,14 @@ description = """
 The full correlation-by-shift matrix behind the heatmaps of Figure S1A and S1B:
 one row per neuron, one column per time shift, plus the shift axis. This is the
 largest single folder in the dataset."""
+
+[[dataset]]
+key = "movement-corr-shift-npx"
+path = "neuropixel-filmworld/movement_corr/shift-test"
+include = ["*.csv"]
+figures = ["S1F"]
+description = """
+The linear-shift test applied to the Neuropixels recordings: one row per unit
+with its correlation, the percentile within its own shift distribution, and its
+depth relative to the layer 4 boundary, which is how the layers are separated
+here."""

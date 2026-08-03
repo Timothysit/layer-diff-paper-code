@@ -1,5 +1,5 @@
 """
-Figure S1A-E: testing neurons for significant movement correlation with the
+Figure S1: testing neurons for significant movement correlation with the
 linear-shift test.
 
 A neuron's activity is correlated with motion energy at a range of time shifts.
@@ -15,8 +15,9 @@ the slow autocorrelation of both signals.
 (D) The same for L5.
 (E) The proportion of significantly correlated neurons whose correlation is
     positive, per session.
-
-Panel F covers the Neuropixels recordings and is not in this script.
+(F) The same for the Neuropixels recordings, where the two layers are separated
+    by recording depth rather than by mouse line, so one recording contributes a
+    value to each layer.
 
 Inputs
 ------
@@ -25,6 +26,9 @@ movement-corr-w-shift/two-photon/*.csv
     the percentile that correlation sits at within its own shift distribution.
 movement-corr-w-shift/two-photon/shift-corrs/*.npz
     The full correlation-by-shift matrix behind panels A and B.
+neuropixel-filmworld/movement_corr/shift-test/*.csv
+    The same per-neuron table for the Neuropixels recordings, carrying each
+    unit's depth in place of a layer label.
 
 Usage
 -----
@@ -33,6 +37,7 @@ Usage
 
 import glob
 import os
+import warnings
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -60,6 +65,17 @@ SCATTER_SEED = 1
 SCATTER_SPREAD = 0.02
 
 PANEL_CD = {'camkii': 'C', 'rbp4': 'D'}
+
+NPX_FOLDER = config.data_path('neuropixel-filmworld', 'movement_corr',
+                              'shift-test')
+
+# In the Neuropixels recordings layer comes from the unit's depth relative to
+# the layer 4 boundary rather than from the mouse line, so a single probe
+# contributes units to both layers
+NPX_LAYERS = [
+    ('l23', 'camkii', lambda depth: depth <= 0),
+    ('l5', 'rbp4', lambda depth: depth >= 190),
+]
 
 
 def load_shift_corrs():
@@ -262,11 +278,131 @@ def plot_panel_e(session_df, save=True):
     return fig
 
 
+def load_npx_shift():
+    """
+    Per-recording, per-layer proportion of significant units that are positive.
+
+    Layers are cut by depth, so most probes contribute a value to both.
+    """
+    paths = sorted(glob.glob(os.path.join(NPX_FOLDER, '*.csv')))
+    if len(paths) == 0:
+        raise FileNotFoundError(
+            'No csv files found in %s\n'
+            'Download the analysis intermediates from figshare and unpack them '
+            'into %s, or point LAYER_DIFF_DATA at your copy.'
+            % (NPX_FOLDER, config.DATA_ROOT))
+
+    unit_df = pd.concat([pd.read_csv(path) for path in paths], ignore_index=True)
+    per_layer = []
+    for layer, _, in_layer in NPX_LAYERS:
+        subset = unit_df.loc[in_layer(unit_df['depth'])].copy()
+        subset['layer'] = layer
+        per_layer.append(subset)
+    layered = pd.concat(per_layer, ignore_index=True)
+
+    significant = layered.loc[
+        (layered['movementCorrPercentile'] >= UPPER_PERCENTILE)
+        | (layered['movementCorrPercentile'] <= LOWER_PERCENTILE)].copy()
+    significant['posMovementCorr'] = (significant['movementCorr'] > 0).astype(float)
+
+    session_df = significant.groupby(
+        ['expID', 'layer'])['posMovementCorr'].mean().reset_index()
+
+    print('Neuropixels: %d recordings, %d units, %d in a layer, %d significant'
+          % (unit_df['expID'].nunique(), len(unit_df), len(layered),
+             len(significant)))
+    return session_df
+
+
+def lmer_layer_pvalue(session_df):
+    """
+    p-value for the layer difference, from a mixed effects model with a random
+    intercept per recording, as the figure legend reports.
+    """
+    try:
+        from pymer4.models import Lmer
+    except ImportError:
+        warnings.warn(
+            'pymer4 is not installed, so panel F falls back to statsmodels '
+            'MixedLM. The paper reports the lme4 fit; install it with '
+            '`uv sync --group lme`.')
+        import statsmodels.formula.api as smf
+
+        model = smf.mixedlm('posMovementCorr ~ layer', session_df,
+                            groups=session_df['expID']).fit()
+        return model.pvalues.iloc[1], 'statsmodels MixedLM'
+
+    model_fit = Lmer('posMovementCorr ~ layer + (1 | expID)',
+                     data=session_df).fit()
+    p_val = sstats.t.sf(np.abs(model_fit['T-stat'].iloc[1]),
+                        model_fit['DF'].iloc[1]) * 2
+    return p_val, 'lme4 via pymer4'
+
+
+def plot_panel_f(session_df, save=True):
+    """Panel F: the Neuropixels version of panel E."""
+    group_order = [layer for layer, _, _ in NPX_LAYERS]
+    colors = {layer: config.GENOTYPE_COLORS[genotype]
+              for layer, genotype, _ in NPX_LAYERS}
+    values = {layer: session_df.loc[session_df['layer'] == layer]
+              ['posMovementCorr'].values for layer in group_order}
+
+    p_val, method = lmer_layer_pvalue(session_df)
+    print('Figure S1F: layer difference p = %.4f (%s)' % (p_val, method))
+    for layer in group_order:
+        vals = values[layer]
+        print('  %s: %.2f +/- %.2f over %d recordings'
+              % (layer, np.mean(vals), np.std(vals) / np.sqrt(len(vals)),
+                 len(vals)))
+
+    with plt.style.context(splstyle.get_style('nature-reviews')):
+        plt.rcParams['svg.fonttype'] = 'none'
+
+        fig, ax = plt.subplots()
+        fig.set_size_inches(4, 4)
+
+        fig, ax = plot_utils.plot_boxplot(
+            df=session_df,
+            group_cond_name='layer',
+            variable_name='posMovementCorr',
+            box_colors=[colors[layer] for layer in group_order],
+            group_name_order=group_order,
+            vert_boxplot=True,
+            show_outlier=False,
+            fig=fig, ax=ax,
+        )
+
+        rng = np.random.default_rng(SCATTER_SEED)
+        for position, layer in enumerate(group_order):
+            vals = values[layer]
+            ax.scatter(rng.normal(position, SCATTER_SPREAD, len(vals)), vals,
+                       s=8, lw=1, color=colors[layer], edgecolor='black',
+                       zorder=10)
+
+        plot_utils.add_significance_bracket(
+            ax, p_val, bracket_pos=1.04, group_pos=(0, 1),
+            tick_length=0.01, text_offset=0.01, orientation='vertical',
+        )
+
+        ax.spines['bottom'].set_bounds([0, 1])
+        ax.set_xlim([-0.25, 1.5])
+        ax.set_xticklabels(['Layer 2/3', 'Layer 5'])
+        ax.set_ylabel('Proportion of positively correlated neurons', size=11)
+
+    if save:
+        config.save_fig(fig, name='figure_s1f_npx_prop_positive_boxplot',
+                        subfolder='figure_s1')
+
+    return fig
+
+
 def main():
     cell_df, significant, session_df = load_movement_corr()
     for genotype in ['camkii', 'rbp4']:
         plot_panel_cd(cell_df, significant, genotype)
     plot_panel_e(session_df)
+
+    plot_panel_f(load_npx_shift())
 
     sorted_corrs, shift_time = load_shift_corrs()
     plot_panels_ab(sorted_corrs, shift_time)
