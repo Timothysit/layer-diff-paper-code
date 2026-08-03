@@ -293,3 +293,35 @@ description = """
 One csv per Neuropixels recording, one row per unit: its population coupling
 during movement and during stationary periods and the ratio between them, with
 a layer label already assigned."""
+
+[[dataset]]
+key = "movement-regression-full"
+path = "regress-movement/PCA-40"
+include = ["*.csv"]
+figures = ["S4C", "S4D"]
+description = """
+One csv per recording, one row per time shift: how well motion energy is
+predicted from the first 40 principal components of the whole population, scored
+on held-out time.  The example panels C and D are drawn from this."""
+
+[[dataset]]
+key = "movement-regression-subsets"
+path = "regress-movement/PCA-40-subset-neurons/use_coord/linear_shift"
+include = ["*.csv"]
+figures = ["S4E", "S4F"]
+description = """
+The same linear-shift test run on random subsets of cells: nine subset sizes
+from 40 to 750 cells, fifty draws each, for every time shift.  Panels E and F
+use the 750-cell rows only, but the smaller sizes are what panel H is about, so
+the whole run is kept.  This is the largest entry in the dataset at ~294 MB."""
+
+[[dataset]]
+key = "example-movement-regression"
+path = "example-movement-regression"
+include = ["*.npz"]
+figures = ["S4A", "S4B"]
+generated_by = "code/analysis/extract_movement_regression_examples.py"
+description = """
+Observed, predicted and time-shifted-prediction motion energy traces for the two
+example recordings of panels A and B, produced by re-running the regression on
+the raw recordings."""
