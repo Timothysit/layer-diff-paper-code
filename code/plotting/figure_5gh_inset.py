@@ -20,8 +20,15 @@ weights on quite different axes.  The recipe here was recovered from the saved
 output, ``SVC_cvPC_and_weights_v5_2025-06-23.svg`` in the paper folder, whose
 paths have 99 vertices apiece -- hence the 100 bin edges below.
 
-It reproduces the published L2/3 curves but not L5, which comes out about a
-quarter broader.  The stored weights were written in November 2024 and the
+Reading the four mean curves back out of that svg and converting them through
+its axis ticks gives the numbers to beat:
+
+    peak density        L2/3     L5
+    stationary          1.492    1.245
+    movement            1.268    0.942
+
+This script gets 1.58 and 1.23 for L2/3, within a few per cent, but 0.94 and
+0.75 for L5 -- about a quarter short.  The stored weights were written in November 2024 and the
 figure in June 2025, so they are most likely an older vintage that was
 recomputed in between.  Compare against that svg before using this panel.
 
@@ -32,7 +39,15 @@ ways of forming the summary curve (mean and median over sessions, and pooling
 every cell), and both stored copies of the weights were tried.  Every
 combination leaves L2/3 about right and L5 too broad, and dropping the widest
 L5 sessions closes only a third of the gap while taking N below the 16 the
-legend reports.  The two stored copies also disagree with each other by roughly
+legend reports.
+
+An imaging-noise threshold was the most promising idea, since `noise <= 25`
+drops 25 per cent of L5 cells against only 5 per cent of L2/3 -- exactly the
+asymmetry the gap calls for.  It was tried, joining each session's weights to
+its per-cell noise levels through `subset_cell_index` and `ntrain`/`ntest`, and
+it moves the L5 peak by about two per cent where twenty-five are needed.  Cells
+that are noisy carry weights near zero, so removing them barely changes the
+shape once the weights are normalised.  The two stored copies also disagree with each other by roughly
 a tenth on L2/3, which is independent evidence that these weights were
 recomputed at least once.
 
