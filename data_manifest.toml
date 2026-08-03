@@ -312,8 +312,12 @@ figures = ["S4E", "S4F"]
 description = """
 The same linear-shift test run on random subsets of cells: nine subset sizes
 from 40 to 750 cells, fifty draws each, for every time shift.  Panels E and F
-use the 750-cell rows only, but the smaller sizes are what panel H is about, so
-the whole run is kept.  This is the largest entry in the dataset at ~294 MB."""
+use the 750-cell rows only.
+
+The smaller sizes were kept on the assumption that panel H reads them; it does
+not -- it reads its own 10-component run, `movement_regression_results/PCA-10`
+below.  Nothing published reads a subset smaller than 750 cells, so this entry,
+the largest in the dataset at ~294 MB, could be cut down to those rows."""
 
 [[dataset]]
 key = "example-movement-regression"
@@ -426,3 +430,41 @@ two discriminant axes in each of the three conditions, and its video identity.
 Only the 150-cell subsample of each session is published.  The panel labels both
 rows '25 cells', but its axes match these files and not the 25-cell ones -- see
 the note in code/plotting/figure_s10.py."""
+
+[[dataset]]
+key = "motion-energy-maps"
+path = "twop-facemap-info"
+include = ["TS020_2022-07-04_2_facemap_motion.npz",
+           "TS021_2022-08-24_1_facemap_motion.npz",
+           "TS022_2022-08-03_1_facemap_motion.npz",
+           "TS023_2022-08-16_1_facemap_motion.npz",
+           "TS026_2022-11-21_1_facemap_motion.npz",
+           "TS027_2022-11-25_1_facemap_motion.npz",
+           "TS032_2023-04-23_6_facemap_motion.npz",
+           "TS034_2023-05-21_1_facemap_motion.npz",
+           "TS035_2023-06-10_1_facemap_motion.npz",
+           "TS037_2023-07-15_2_facemap_motion.npz"]
+generated_by = "the facemap step of the two-photon preprocessing in multisensory-integration"
+figures = ["S4G"]
+description = """
+`avgmotion`, the mean motion energy of each pixel over a recording, which is
+what the videographic motion energy used throughout the paper is computed from.
+
+Panel G draws one recording per mouse, so one recording per mouse is published
+rather than all 51: the first of each alphabetically, which is what the original
+notebook's unsorted glob happened to pick."""
+
+[[dataset]]
+key = "movement-regression-subsets-pca10"
+path = "movement_regression_results/PCA-10"
+include = ["*.csv"]
+generated_by = "notebooks/neural-to-movement-regression.ipynb in multisensory-integration"
+figures = ["S4H"]
+description = """
+One row per subset size per draw per recording: the correlation between observed
+and predicted motion energy when the prediction is regressed from the first 10
+principal components of that many randomly chosen cells.  Twelve subset sizes
+from 10 to 750 cells, fifty draws each, at zero time shift only.
+
+Ten components, not the forty behind panels C to F, and a separate folder from
+them.  Panel H is the only panel that reads it."""
