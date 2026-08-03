@@ -169,3 +169,14 @@ One file per session: the cross-validated covariance of each visual dimension,
 over subsamples of cells and over held-out repeat pairs.  The projections and
 weight matrices that dominate these files -- one is 6 x 640 x 640 -- are not
 read by any panel and are dropped."""
+
+[[dataset]]
+key = "cvpca-example-projections-2p"
+path = "single-roi-pixel-cvPCA-use-coord-noNoiseLimit"
+include = ["TS021_2022-08-24_exp_2_*.npz"]
+npz_keys = ["vid_train_projection_per_repeat", "vid_test_projection_per_repeat"]
+figures = ["5A"]
+description = """
+The one session whose cvPC projections are drawn as insets in the Figure 5A
+schematic, from the variant of the analysis run without the imaging-noise
+threshold.  Only the visual projections of each repeat are kept."""
