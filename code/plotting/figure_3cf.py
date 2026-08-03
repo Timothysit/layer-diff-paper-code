@@ -91,12 +91,18 @@ def get_powerlaw(spectrum, trange):
     ``log(spectrum) = -alpha * log(rank) + c`` over ``trange``, weighting each
     rank by 1/rank so the fit is not dominated by the long tail, and evaluates
     the fitted law over every rank.
+
+    ``trange`` indexes the entries of ``spectrum`` that are fitted, and the rank
+    each of those sits at is one higher.  Passing ``arange(1, n)`` therefore
+    fits the spectrum from its second entry onwards, which is how the cvPCA
+    panels drop the first dimension.
     """
-    trange = np.asarray(trange).astype(int) + 1
-    y = np.log(np.abs(spectrum))[np.arange(len(trange))][:, np.newaxis]
-    weights = 1.0 / trange.astype(np.float64)[:, np.newaxis]
+    trange = np.asarray(trange).astype(int)
+    y = np.log(np.abs(spectrum))[trange][:, np.newaxis]
+    ranks = trange + 1
+    weights = 1.0 / ranks.astype(np.float64)[:, np.newaxis]
     design = np.concatenate(
-        (-np.log(trange)[:, np.newaxis], np.ones((trange.size, 1))), axis=1)
+        (-np.log(ranks)[:, np.newaxis], np.ones((ranks.size, 1))), axis=1)
     coefs = np.linalg.solve(design.T @ (design * weights),
                             (weights * design).T @ y).flatten()
 

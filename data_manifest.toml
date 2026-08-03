@@ -157,3 +157,15 @@ trial-averaged response as a fraction of its own pre-stimulus baseline.
 This is the one folder in the dataset that a script in `code/analysis` writes
 directly, because these panels are drawn from whole-recording activity that no
 summary table holds. It costs 5 MB, against roughly 2 GB of raw `.nc` files."""
+
+[[dataset]]
+key = "cvpca-vis-2p"
+path = "single-roi-pixel-cvPCA-use-coord"
+include = ["*.npz"]
+npz_keys = ["vid_train_test_cov_per_subsample"]
+figures = ["5B", "5C", "5D", "5E"]
+description = """
+One file per session: the cross-validated covariance of each visual dimension,
+over subsamples of cells and over held-out repeat pairs.  The projections and
+weight matrices that dominate these files -- one is 6 x 640 x 640 -- are not
+read by any panel and are dropped."""
