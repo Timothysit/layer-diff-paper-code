@@ -23,9 +23,11 @@ published panel A illustrates the reverse of the effect the panels beside it
 measure, and its colour bar, labelled 'Activity (z-scored)' in the assembled
 figure, is in spikes/s.
 
-This script draws the published panel A and, beside it, the z-scored version
-that matches B and C -- the same arrangement `figure_3cf.py` uses for the other
-known figure error.  The output ending `_zscored` is the consistent one.
+**The z-scored panel A is the one to use, and is what this script writes as
+`figure_s6a_vis_response_raster`.** It is consistent with B, C and the paper, and
+its colour bar is in the units the assembled figure already claims.  The
+published raw-firing-rate version is still written, as
+`figure_s6a_vis_response_raster_as_published`, so the two can be compared.
 
 Note on panel C's test.  The published star comes from a rank-sum test across
 recordings (p = 0.0284), while the legend cites a mixed effects model.  Both are
@@ -76,10 +78,11 @@ L5_MIN_DEPTH = 190
 ACTIVITY_RANGE = [-1, 1]
 
 # The published figure draws panel A from the raw firing rate; the z-scored
-# version is the one consistent with panels B and C.
+# version is the one consistent with panels B and C, and the one to use.  Each
+# entry is the colour bar label and the suffix the panel is written under.
 QUANTIFICATIONS = {
-    'raw_fr': r'Response ($\Delta$ spikes/s)',
-    'zscored': 'Response (z-scored)',
+    'zscored': ('Response (z-scored)', ''),
+    'raw_fr': (r'Response ($\Delta$ spikes/s)', '_as_published'),
 }
 
 # Percentiles that set the range of the cumulative histogram
@@ -133,6 +136,11 @@ def plot_panel_a(rasters, quantification, save=True):
     l23 = rasters['l23_raster_%s' % quantification]
     l5 = rasters['l5_raster_%s' % quantification]
     psth_time = rasters['psth_time']
+    colorbar_label, suffix = QUANTIFICATIONS[quantification]
+
+    print('Figure S6A (%s)%s' % (quantification,
+                                 '' if suffix else '  <- the one to use'))
+    print('  %d L2/3 units, %d L5 units' % (l23.shape[0], l5.shape[0]))
 
     with plt.style.context(splstyle.get_style('nature-reviews')):
         fig, axs = plt.subplots(2, 1, sharex=True, sharey=False)
@@ -150,7 +158,7 @@ def plot_panel_a(rasters, quantification, save=True):
         cbar_ax = fig.add_axes([1.04, 0.35, 0.04, 0.4])
         cbar = fig.colorbar(image, cbar_ax)
         cbar.set_ticks([ACTIVITY_RANGE[0], 0, ACTIVITY_RANGE[1]])
-        cbar.set_label(QUANTIFICATIONS[quantification], size=11)
+        cbar.set_label(colorbar_label, size=11)
         cbar.ax.tick_params(length=0)
         cbar.outline.set_visible(False)
 
@@ -162,7 +170,6 @@ def plot_panel_a(rasters, quantification, save=True):
         fig.tight_layout()
 
     if save:
-        suffix = '' if quantification == 'raw_fr' else '_zscored'
         config.save_fig(fig, name='figure_s6a_vis_response_raster%s' % suffix,
                         subfolder='figure_s6')
 
@@ -293,8 +300,9 @@ def plot_panel_c(df, save=True):
 def main():
     rasters = load_rasters()
 
-    # The published panel A, and the version consistent with B and C
-    for quantification in ['raw_fr', 'zscored']:
+    # The z-scored panel A first, since that is the one to use, then the
+    # published raw-firing-rate one beside it
+    for quantification in QUANTIFICATIONS:
         plot_panel_a(rasters, quantification)
 
     plot_panel_b(rasters)
