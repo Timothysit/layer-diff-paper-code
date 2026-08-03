@@ -36,6 +36,12 @@ legend reports.  The two stored copies also disagree with each other by roughly
 a tenth on L2/3, which is independent evidence that these weights were
 recomputed at least once.
 
+Both copies also predate the figure: the overlap files are dated 2024-11-18 and
+the SVCA files 2024-12-20, against a figure made 2025-06-23, and the second
+machine has no copy of the overlap folder at all.  The weights the published
+inset was drawn from no longer exist anywhere, so this is as close as the panel
+can be reproduced without recomputing them from the raw recordings.
+
 Inputs
 ------
 SVC_stim_response_overlap/*.npz
