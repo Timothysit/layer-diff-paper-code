@@ -486,3 +486,48 @@ Reduced from 270 MB of per-cell matrices to 13 MB, since only the two example
 sessions are ever drawn cell by cell.  Those matrices live in
 `twop-SVCA-data/shuffled` under `layerDiffPaperData`, not under the paper
 folder, so check selective sync if they appear to be missing."""
+
+[[dataset]]
+key = "aud-corr-npx"
+path = "neuropixel-filmworld"
+include = ["aud_vid_corr_original_smoothing.csv",
+           "npx_filmworld_waveform_stat.csv"]
+figures = ["S5H"]
+description = """
+`aud_vid_corr_original_smoothing.csv` has one row per unit per modality: the
+split-half correlation of that unit's response to the sounds (`modality ==
+'aud'`), which is the sound response reliability panel H plots, together with
+the unit's depth relative to the layer 4 boundary.
+
+`npx_filmworld_waveform_stat.csv` carries the spike waveform statistics of the
+same units in the same row order, and is aligned onto the table positionally.
+Only `trough_to_peak` is read, to drop narrow-spiking units."""
+
+[[dataset]]
+key = "aud-corr-2p"
+path = "single-roi-pixel-zScoredRawSignal-aud-vid-corr"
+include = ["*.csv"]
+exclude = ["*plane*.csv"]
+figures = ["S5I"]
+description = """
+One csv per session, one row per ROI: the split-half correlation of the ROI's
+response to the sounds (`aud_corr`), plus its depth below the cortical surface.
+
+This is the extraction *without* `use_coord`, which is the one panel I was drawn
+from -- not the `single-roi-pixel-use-coord-...` folder the movement panels
+read.  The two give different values; see the note in
+code/plotting/figure_s5hi.py."""
+
+[[dataset]]
+key = "noise-level-2p-no-use-coord"
+path = "single-roi-noise-level"
+include = ["*roi-pixel_noise_level.csv"]
+figures = ["S5I"]
+description = """
+One csv per imaging plane, one row per ROI: the Suite2p-derived imaging noise
+level, used to exclude poorly-imaged cells.  The non-`use_coord` extraction, to
+match `single-roi-pixel-zScoredRawSignal-aud-vid-corr`, onto which it is aligned
+positionally after both are sorted by session and plane.
+
+Only the `roi-pixel` files are published; the plotting code drops every other
+`roi_type` anyway."""
