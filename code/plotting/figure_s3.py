@@ -12,8 +12,8 @@ electrophysiology recordings.
 Layers are cut by the unit's depth relative to the layer 4 boundary rather than
 by mouse line, so one probe contributes a value to each layer.
 
-Panels A and B, the example raster and its correlation histogram, are not in
-this script.
+Panels A and B, the example raster and its correlation histogram, are in
+figure_s3ab.py.  They are drawn in 1.2 s bins rather than the 0.3 s used here.
 
 Inputs
 ------

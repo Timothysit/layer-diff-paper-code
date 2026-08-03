@@ -265,6 +265,26 @@ relative to the layer 4 boundary.  Ten bin widths were run; this is the one the
 published panels use."""
 
 [[dataset]]
+key = "movement-corr-npx-1p2"
+path = "neuropixel-filmworld/movement_corr/time-bin-1p2"
+include = ["*.csv"]
+figures = ["S3B"]
+description = """
+The same correlations in 1.2 s bins, which is the width the example raster in
+S3A is drawn at and so the width its histogram in S3B uses."""
+
+[[dataset]]
+key = "example-npx-raster"
+path = "example-npx-raster"
+include = ["*.npz"]
+figures = ["S3A"]
+generated_by = "code/analysis/extract_example_npx_raster.py"
+description = """
+The spontaneous period of AL032_2020-03-05: spikes binned at 1.2 s per unit, the
+resampled first motion SVD, and each unit's depth.  Reduced from about 1 GB of
+raw Neuropixels arrays, which are not part of this dataset."""
+
+[[dataset]]
 key = "pop-coupling-npx"
 path = "neuropixel-filmworld/movement-v-non-movement/pop_coupling"
 include = ["*.csv"]
