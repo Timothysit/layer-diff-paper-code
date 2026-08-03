@@ -659,3 +659,18 @@ depth and genotype.
 
 Reduced from 3.9 GB of per-plane cells x cells correlation matrices, of which
 the panels read two diagonals."""
+
+[[dataset]]
+key = "noise-example-traces"
+path = "noise-example-traces"
+include = ["*.npz"]
+generated_by = "code/analysis/extract_noise_example_traces.py"
+figures = ["S7A", "S7B", "S7F", "S7G"]
+description = """
+The example cells drawn one at a time.  For panels A and B, four dF/F traces
+with the noise metric of each -- plus the fifth trace the published panel B
+actually draws in its L2/3 slot, which comes from the L5 mouse.  For panels F
+and G, a 20x20 pixel crop of each cell's Suite2p mask, the same crop marking the
+central four pixels, and the full-ROI and 4-pixel traces.
+
+Reduced from two imaging planes on the lab server and their Suite2p output."""
