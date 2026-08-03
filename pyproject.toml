@@ -39,6 +39,15 @@ raster = [
     "rastermap>=0.9",
 ]
 
+# Reading the stimulus .flac files, used by
+# code/analysis/extract_aud_example_traces.py to build the sound envelopes of
+# Figure S5A-C and by nothing else.  Install with `uv sync --group audio`; not
+# needed to redraw the panels, which read the envelopes out of the published
+# intermediate.
+audio = [
+    "soundfile>=0.12",
+]
+
 [tool.uv]
 # `code/` is a plain source directory, not an installable package, so there is
 # nothing to build here -- uv only manages the environment.

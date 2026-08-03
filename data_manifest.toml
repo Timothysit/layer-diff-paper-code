@@ -562,3 +562,21 @@ The folder's `movement_w_without_background_sound.csv` is not published: it is a
 per-trial motion energy table with no `movement_corr` column, and although the
 original's glob picks it up it contributes nothing to either the group means or
 the mixed model."""
+
+[[dataset]]
+key = "example-aud-response"
+path = "example-aud-response"
+include = ["*.npz"]
+generated_by = "code/analysis/extract_aud_example_traces.py"
+figures = ["S5A", "S5B", "S5C", "S5F", "S5G"]
+description = """
+The example sound, movement and neural traces of each rig.
+
+`sound_envelopes.npz` has the played sound and the same sound with the
+microscope's background noise added; `ephys_example.npz` and `twop_example.npz`
+the trial-averaged movement and the two layer rasters of each recording
+modality, cells already sorted; `background_example.npz` the trial-averaged
+movement of the test-rig session with and without the background sound.
+
+Reduced from over 2 GB: two imaging datasets on the lab server, a 1.5 GB face
+video, and a 400 MB recording of the microscope's background noise."""
