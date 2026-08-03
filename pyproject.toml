@@ -31,6 +31,14 @@ lme = [
     "rpy2<3.6",
 ]
 
+# Neuron ordering for the Figure S9A rasters, used by
+# code/analysis/extract_regression_example_rasters.py and by nothing else.
+# Install with `uv sync --group raster`; not needed to redraw the panel, which
+# reads the ordering out of the published intermediate.
+raster = [
+    "rastermap>=0.9",
+]
+
 [tool.uv]
 # `code/` is a plain source directory, not an installable package, so there is
 # nothing to build here -- uv only manages the environment.

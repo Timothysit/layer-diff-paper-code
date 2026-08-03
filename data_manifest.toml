@@ -360,3 +360,41 @@ description = """
 One csv per Neuropixels recording, one row per unit per bin width: the
 stimulus-related and stimulus-independent variance, with a layer label already
 assigned.  Panel J draws the stimulus-related half."""
+
+[[dataset]]
+key = "example-regression-raster"
+path = "example-regression-raster"
+include = ["*.npz"]
+generated_by = "code/analysis/extract_regression_example_rasters.py"
+figures = ["S9A"]
+description = """
+The two example sessions of Figure S9A: the recorded activity and each of the
+three models' held-out predictions, over the 50 s window the rasters draw, with
+the cells already in the Rastermap order the panel shows.
+
+Reduced from the per-session regression output, which is 80 to 380 MB a session
+and is not part of this dataset."""
+
+[[dataset]]
+key = "regression-model-comparison"
+path = "regression_results"
+include = ["*.csv"]
+generated_by = "notebooks/regression.ipynb in multisensory-integration"
+figures = ["S9B"]
+description = """
+One csv per session, one row per cell: the held-out explained variance of the
+visual-only, movement-only and full regression models, and the cell's imaging
+noise level.  The `*_regression_results.npz` files stored beside them hold the
+predictions themselves and are not published; Figure S9A reads a cut-down copy
+of the two example sessions instead."""
+
+[[dataset]]
+key = "regression-state-split"
+path = "regression_results/stationary_movement_split"
+include = ["*.csv"]
+generated_by = "notebooks/regression.ipynb in multisensory-integration"
+figures = ["S9D", "S9E"]
+description = """
+One csv per session, one row per cell: the explained variance of a visual model
+trained on stationary trials and tested on either state, and of the same model
+trained on movement trials.  Panels D and E read the stationary-trained pair."""
