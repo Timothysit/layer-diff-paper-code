@@ -38,9 +38,20 @@ recomputed at least once.
 
 Both copies also predate the figure: the overlap files are dated 2024-11-18 and
 the SVCA files 2024-12-20, against a figure made 2025-06-23, and the second
-machine has no copy of the overlap folder at all.  The weights the published
-inset was drawn from no longer exist anywhere, so this is as close as the panel
-can be reproduced without recomputing them from the raw recordings.
+machine has no copy of the overlap folder at all.
+
+Recomputing does not help either, and this was checked rather than assumed.
+Eleven stored SVCA runs exist under `spontaneous-movement-svca-somas`, spanning
+several threshold settings from September 2024 to January 2025; every one of
+them puts L2/3 and L5 further apart than the published panel does, with the
+movement L5 peak between 0.59 and 0.70 against a published 0.97.  A fresh run
+would be a twelfth draw from the same family: the cell split is randomised with
+an unseeded `np.random.permutation`, but two independent runs agree on the group
+mean to within about three per cent, so the draw is not what separates them.
+
+Whatever the published panel did to bring the two layers closer together is not
+recoverable from anything stored here.  Use the saved
+`SVC_cvPC_and_weights_v5_2025-06-23.svg` if the published version is wanted.
 
 Inputs
 ------
