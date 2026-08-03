@@ -398,3 +398,31 @@ description = """
 One csv per session, one row per cell: the explained variance of a visual model
 trained on stationary trials and tested on either state, and of the same model
 trained on movement trials.  Panels D and E read the stationary-trained pair."""
+
+[[dataset]]
+key = "decoding-subsample"
+path = "decoding_results/L2_SVMC10_200_Repeats"
+include = ["*.npz"]
+generated_by = "notebooks/decoding.ipynb in multisensory-integration"
+figures = ["S10C"]
+description = """
+One file per session per subsample size, 34 sessions by 12 sizes: the accuracy
+of each of the three train / test conditions, the number of neurons subsampled,
+and the session identifiers.  This is the L2-penalised SVM run with C = 10 over
+200 repeats, which is the one the published panel uses; the other decoders and
+settings that were tried sit in sibling folders and are not published."""
+
+[[dataset]]
+key = "decoding-lda-example"
+path = "decoding_results/LDA_example_three_classes"
+include = ["TS035_2023-06-10_2_decoding_results_n150.npz",
+           "TS037_2023-07-15_5_decoding_results_n150.npz"]
+generated_by = "notebooks/decoding.ipynb in multisensory-integration"
+figures = ["S10B"]
+description = """
+The two example sessions of Figure S10B: each trial's projection onto the first
+two discriminant axes in each of the three conditions, and its video identity.
+
+Only the 150-cell subsample of each session is published.  The panel labels both
+rows '25 cells', but its axes match these files and not the 25-cell ones -- see
+the note in code/plotting/figure_s10.py."""
