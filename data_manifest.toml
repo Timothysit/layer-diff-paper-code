@@ -252,3 +252,24 @@ The linear-shift test applied to the Neuropixels recordings: one row per unit
 with its correlation, the percentile within its own shift distribution, and its
 depth relative to the layer 4 boundary, which is how the layers are separated
 here."""
+
+[[dataset]]
+key = "movement-corr-npx"
+path = "neuropixel-filmworld/movement_corr/time-bin-0p3"
+include = ["*.csv"]
+figures = ["S3C", "S3D"]
+description = """
+One csv per Neuropixels recording, one row per unit: its correlation with the
+first motion SVD during the spontaneous period in 0.3 s bins, and its depth
+relative to the layer 4 boundary.  Ten bin widths were run; this is the one the
+published panels use."""
+
+[[dataset]]
+key = "pop-coupling-npx"
+path = "neuropixel-filmworld/movement-v-non-movement/pop_coupling"
+include = ["*.csv"]
+figures = ["S3E", "S3F"]
+description = """
+One csv per Neuropixels recording, one row per unit: its population coupling
+during movement and during stationary periods and the ratio between them, with
+a layer label already assigned."""
