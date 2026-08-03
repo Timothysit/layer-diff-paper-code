@@ -220,3 +220,24 @@ The cosine similarities and cvPC weights stored beside them are not read.
 Note: 33 sessions, not 34 -- TS035 2023-06-10 exp 5 has no npz here -- and the
 files date from November 2024, whereas the published inset was made in June
 2025.  See the caveat in code/plotting/figure_5gh_inset.py."""
+
+[[dataset]]
+key = "movement-corr-shift-2p"
+path = "movement-corr-w-shift/two-photon"
+include = ["*.csv"]
+figures = ["S1C", "S1D", "S1E"]
+description = """
+One csv per session, one row per neuron: its correlation with motion energy at
+zero time shift, and the percentile that correlation sits at within the
+distribution obtained over all shifts, which is what the linear-shift test
+calls significant."""
+
+[[dataset]]
+key = "movement-corr-shift-matrix-2p"
+path = "movement-corr-w-shift/two-photon/shift-corrs"
+include = ["*.npz"]
+figures = ["S1A", "S1B"]
+description = """
+The full correlation-by-shift matrix behind the heatmaps of Figure S1A and S1B:
+one row per neuron, one column per time shift, plus the shift axis. This is the
+largest single folder in the dataset."""
