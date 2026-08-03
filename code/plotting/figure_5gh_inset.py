@@ -25,6 +25,17 @@ quarter broader.  The stored weights were written in November 2024 and the
 figure in June 2025, so they are most likely an older vintage that was
 recomputed in between.  Compare against that svg before using this panel.
 
+That conclusion was reached by elimination, so it is not worth re-testing:
+seven normalisations (by the mean, sum, median, mean absolute value, and the
+same applied to each half of the cells separately before concatenating), three
+ways of forming the summary curve (mean and median over sessions, and pooling
+every cell), and both stored copies of the weights were tried.  Every
+combination leaves L2/3 about right and L5 too broad, and dropping the widest
+L5 sessions closes only a third of the gap while taking N below the 16 the
+legend reports.  The two stored copies also disagree with each other by roughly
+a tenth on L2/3, which is independent evidence that these weights were
+recomputed at least once.
+
 Inputs
 ------
 SVC_stim_response_overlap/*.npz
