@@ -644,3 +644,18 @@ description = """
 One csv per session, one row per ROI per video: the visual response relative to
 baseline, as post-stimulus minus pre-stimulus activity.  Already restricted to
 the somata of each mouse line, which is why panel K applies no depth window."""
+
+[[dataset]]
+key = "roi-pixel-correlation"
+path = "roi-pixel-correlation"
+include = ["*.npz"]
+generated_by = "code/analysis/extract_roi_pixel_correlation.py"
+figures = ["S7H", "S7I"]
+description = """
+How well each soma's central-four-pixel readout tracks its own full Suite2p ROI:
+the matched and mismatched correlations of the example plane panel H draws cell
+by cell, and the mean of each per imaging plane for panel I, with that plane's
+depth and genotype.
+
+Reduced from 3.9 GB of per-plane cells x cells correlation matrices, of which
+the panels read two diagonals."""
