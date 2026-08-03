@@ -531,3 +531,34 @@ positionally after both are sorted by session and plane.
 
 Only the `roi-pixel` files are published; the plotting code drops every other
 `roi_type` anyway."""
+
+[[dataset]]
+key = "aud-movement-reliability"
+path = "aud-movement-reliability"
+include = ["*.csv"]
+generated_by = "code/analysis/extract_aud_movement_reliability.py"
+figures = ["S5D"]
+description = """
+One row per recording: the reliability of the sound-evoked movement, quantified
+as the mean pairwise correlation of the movement traces across repeats of a
+sound and averaged over sounds, for the Neuropixels recordings and for the 34
+two-photon sessions whose imaging planes reach their mouse line's soma window.
+
+Reduced from the 6 GB of per-session movement decompositions, of which the panel
+reads seven numbers per session."""
+
+[[dataset]]
+key = "background-sound-movement"
+path = "background-sound-movement"
+include = ["*_movement_corr.csv"]
+figures = ["S5E"]
+description = """
+One csv per mouse of the background-sound experiment, one row per sound per
+background condition: `movement_corr`, the reliability of the sound-evoked
+movement in the test rig, with and without the microscope's background noise
+played over the sound.
+
+The folder's `movement_w_without_background_sound.csv` is not published: it is a
+per-trial motion energy table with no `movement_corr` column, and although the
+original's glob picks it up it contributes nothing to either the group means or
+the mixed model."""
