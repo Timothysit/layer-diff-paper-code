@@ -180,3 +180,13 @@ description = """
 The one session whose cvPC projections are drawn as insets in the Figure 5A
 schematic, from the variant of the analysis run without the imaging-noise
 threshold.  Only the visual projections of each repeat are kept."""
+
+[[dataset]]
+key = "vis-spont-overlap-2p"
+path = "SVC_stim_response_overlap/sum-to-one"
+include = ["*.csv"]
+figures = ["5G", "5H", "5I"]
+description = """
+One csv per session: for each dimension of the subspace shared between
+spontaneous and visual activity, and for each behavioural state, the share of
+the shared variance that dimension carries."""
