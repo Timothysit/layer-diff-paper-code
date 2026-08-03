@@ -190,3 +190,18 @@ description = """
 One csv per session: for each dimension of the subspace shared between
 spontaneous and visual activity, and for each behavioural state, the share of
 the shared variance that dimension carries."""
+
+[[dataset]]
+key = "twop-vis-response"
+path = "twop-vis-response"
+include = ["*.csv"]
+generated_by = "src/models/layer_diff_regression.py (cal_2p_vis_response) in multisensory-integration"
+figures = ["4D", "4E", "4F"]
+description = """
+One csv per session, one row per cell: `vis_response`, the mean over trials of
+(post-stimulus minus pre-stimulus activity) divided by the pre-stimulus mean,
+and `noise`, the imaging noise level.
+
+Written by the upstream analysis repository rather than copied out of the
+analysis tree, so `stage_data.py` only checks that it is present.  The raw
+`*_regression_roi_pixel.npz` files it is computed from are not published."""
