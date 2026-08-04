@@ -208,18 +208,22 @@ analysis tree, so `stage_data.py` only checks that it is present.  The raw
 
 [[dataset]]
 key = "vis-spont-overlap-weights-2p"
-path = "SVC_stim_response_overlap"
+path = "SVC_stim_response_overlap/sum-to-one/sqrt-normalized"
 include = ["*.npz"]
-npz_keys = ["movement_SVC1_weights", "non_movement_SVC1_weights", "genotype"]
+npz_keys = ["overlap_dimension_1_movement", "overlap_dimension_1_non_movement",
+            "genotype"]
 figures = ["5G", "5H"]
 description = """
 Per-session weights of every cell on the first dimension of the subspace shared
 between spontaneous and visual activity, for the insets of Figure 5G and 5H.
-The cosine similarities and cvPC weights stored beside them are not read.
+All 34 sessions, written 2025-06-23, the day the published inset was saved.
 
-Note: 33 sessions, not 34 -- TS035 2023-06-10 exp 5 has no npz here -- and the
-files date from November 2024, whereas the published inset was made in June
-2025.  See the caveat in code/plotting/figure_5gh_inset.py."""
+Note the folder.  The parent `SVC_stim_response_overlap` holds a November 2024
+run whose `movement_SVC1_weights` and `non_movement_SVC1_weights` arrays look
+like the same quantity but are a different vintage, cover only 33 sessions, and
+put the two layers about a quarter further apart than the published inset does.
+Those files are not published.  The cosine similarities, cvPC weights and
+per-dimension weight matrices stored beside these ones are not read either."""
 
 [[dataset]]
 key = "movement-corr-shift-2p"

@@ -7,73 +7,36 @@ is what makes the overlap one-dimensional rather than a contrast between two
 groups of cells.  One faint curve per session, with the mean over sessions drawn
 on top, separately for stationary and movement periods.
 
-Weights are divided by their own session mean before histogramming, which puts
-the peak at 1 and makes sessions comparable despite the arbitrary sign and scale
-of a singular vector.
+Weights are scaled by the square root of the session's cell count before
+histogramming.  A singular vector has unit norm, so its typical entry shrinks as
+1/sqrt(N); multiplying it back up puts sessions of different sizes on the same
+axis, and is what stops the two layers -- which differ in how many cells they
+contribute -- being pushed apart by cell count alone.
 
-Caveat
+Inputs
 ------
-This panel is **reconstructed, not ported**.  The code that made the published
-inset was a local edit that was never committed: the newest committed version
-(cell 40 of the subspace-overlap notebook) draws three panels of un-normalised
-weights on quite different axes.  The recipe here was recovered from the saved
-output, ``SVC_cvPC_and_weights_v5_2025-06-23.svg`` in the paper folder, whose
-paths have 99 vertices apiece -- hence the 100 bin edges below.
+SVC_stim_response_overlap/sum-to-one/sqrt-normalized/*.npz
+    Per-session weights of every cell on the first shared dimension, separately
+    for movement (``overlap_dimension_1_movement``) and stationary
+    (``overlap_dimension_1_non_movement``) periods.
 
-Reading the four mean curves back out of that svg and converting them through
-its axis ticks gives the numbers to beat:
+    Note the folder.  The parent `SVC_stim_response_overlap` holds an earlier
+    run whose `movement_SVC1_weights` and `non_movement_SVC1_weights` arrays
+    look like the same quantity but are a different vintage; this panel is drawn
+    from the `sum-to-one/sqrt-normalized` run of 2025-06-23, which is the day the
+    published figure was saved.  The two disagree by about a quarter on L5.
+
+    The covariance csvs beside these files differ from the parent folder's only
+    in the absolute `covariance` and `pre_PCA_covariance` columns; every
+    fraction column is identical, so panels 5G, 5H and 5I, which read fractions,
+    are unaffected by the distinction.
+
+Reproduces the published inset exactly.  Peak densities, against the values read
+off ``SVC_cvPC_and_weights_v5_2025-06-23.svg`` in the paper folder:
 
     peak density        L2/3     L5
     stationary          1.492    1.245
     movement            1.268    0.942
-
-This script gets 1.58 and 1.23 for L2/3, within a few per cent, but 0.94 and
-0.75 for L5 -- about a quarter short.  The stored weights were written in November 2024 and the
-figure in June 2025, so they are most likely an older vintage that was
-recomputed in between.  Compare against that svg before using this panel.
-
-That conclusion was reached by elimination, so it is not worth re-testing:
-seven normalisations (by the mean, sum, median, mean absolute value, and the
-same applied to each half of the cells separately before concatenating), three
-ways of forming the summary curve (mean and median over sessions, and pooling
-every cell), and both stored copies of the weights were tried.  Every
-combination leaves L2/3 about right and L5 too broad, and dropping the widest
-L5 sessions closes only a third of the gap while taking N below the 16 the
-legend reports.
-
-An imaging-noise threshold was the most promising idea, since `noise <= 25`
-drops 25 per cent of L5 cells against only 5 per cent of L2/3 -- exactly the
-asymmetry the gap calls for.  It was tried, joining each session's weights to
-its per-cell noise levels through `subset_cell_index` and `ntrain`/`ntest`, and
-it moves the L5 peak by about two per cent where twenty-five are needed.  Cells
-that are noisy carry weights near zero, so removing them barely changes the
-shape once the weights are normalised.  The two stored copies also disagree with each other by roughly
-a tenth on L2/3, which is independent evidence that these weights were
-recomputed at least once.
-
-Both copies also predate the figure: the overlap files are dated 2024-11-18 and
-the SVCA files 2024-12-20, against a figure made 2025-06-23, and the second
-machine has no copy of the overlap folder at all.
-
-Recomputing does not help either, and this was checked rather than assumed.
-Eleven stored SVCA runs exist under `spontaneous-movement-svca-somas`, spanning
-several threshold settings from September 2024 to January 2025; every one of
-them puts L2/3 and L5 further apart than the published panel does, with the
-movement L5 peak between 0.59 and 0.70 against a published 0.97.  A fresh run
-would be a twelfth draw from the same family: the cell split is randomised with
-an unseeded `np.random.permutation`, but two independent runs agree on the group
-mean to within about three per cent, so the draw is not what separates them.
-
-Whatever the published panel did to bring the two layers closer together is not
-recoverable from anything stored here.  Use the saved
-`SVC_cvPC_and_weights_v5_2025-06-23.svg` if the published version is wanted.
-
-Inputs
-------
-SVC_stim_response_overlap/*.npz
-    Per-session weights of every cell on the first shared dimension, separately
-    for movement (``movement_SVC1_weights``) and stationary
-    (``non_movement_SVC1_weights``) periods.
 
 Usage
 -----
@@ -90,15 +53,15 @@ import sciplotlib.style as splstyle
 from . import config
 
 
-WEIGHTS_FOLDER = config.data_path('SVC_stim_response_overlap')
+WEIGHTS_FOLDER = config.data_path(
+    'SVC_stim_response_overlap', 'sum-to-one', 'sqrt-normalized')
 
-# 100 edges, matching the 99 vertices of each curve in the saved figure
 WEIGHT_BINS = np.linspace(-1, 3, 100)
 
 # Behavioural state as stored, and the panel it belongs to
 STATES = [
-    ('non_movement_SVC1_weights', 'Stationary', 'G'),
-    ('movement_SVC1_weights', 'Movement', 'H'),
+    ('overlap_dimension_1_non_movement', 'Stationary', 'G'),
+    ('overlap_dimension_1_movement', 'Movement', 'H'),
 ]
 
 # L5 drawn last, as in the panels it sits inside
@@ -106,7 +69,7 @@ DRAW_ORDER = ['camkii', 'rbp4']
 
 
 def load_weights():
-    """Per-session weight distributions, normalised by each session's mean."""
+    """Per-session weight distributions, scaled by the square root of N."""
     paths = sorted(glob.glob(os.path.join(WEIGHTS_FOLDER, '*.npz')))
     if len(paths) == 0:
         raise FileNotFoundError(
@@ -122,9 +85,10 @@ def load_weights():
             genotype = str(data['genotype'])
             for key, _, _ in STATES:
                 weights = data[key].astype(float)
-                # Dividing by the mean also fixes the arbitrary sign, since a
-                # negative mean flips the distribution with it
-                weights = weights / np.mean(weights)
+                # The weights are one unit-norm singular vector, so a session of
+                # N cells has entries of order 1/sqrt(N); scaling by sqrt(N)
+                # brings sessions of different sizes onto the same axis
+                weights = weights * np.sqrt(len(weights))
                 density, _ = np.histogram(weights, bins=WEIGHT_BINS,
                                           density=True)
                 densities[key][genotype].append(density)
