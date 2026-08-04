@@ -1,9 +1,9 @@
-# Layer differences in movement and visual responses in visual cortex
+# Different representations in layer 2/3 and layer 5 excitatory neurons of the primary visual cortex
 
 Code to reproduce the figures in:
 
-> Sit et al. *Distinct population codes for movement and vision in superficial and
-> deep layers of mouse visual cortex.*
+> Sit et al. *Different representations in layer 2/3 and layer 5 excitatory
+> neurons of the primary visual cortex.*
 > bioRxiv 2025.06.30.662366
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21788346.svg)](https://doi.org/10.5281/zenodo.21788346)
