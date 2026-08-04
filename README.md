@@ -20,6 +20,7 @@ code/
                      consumed by code/plotting
 scripts/
   stage_data.py      assembles the published dataset from the analysis output
+  package_data.py    describes, checksums and archives it for deposit
 data/                analysis intermediates (downloaded, git-ignored)
 figures/             generated output (git-ignored)
 data_manifest.toml   what the dataset holds and which panels read each part
@@ -78,29 +79,29 @@ uv sync --group raster
 ## Data
 
 The plotting scripts read pre-computed intermediates (per-ROI correlation tables,
-SVCA / cvPCA outputs, and so on) rather than raw recordings. Download them from
-figshare (DOI: TBD) and unpack the archive into `data/` at the root of this
-repository, so the layout is:
-
-```
-data/
-  single-roi-pixel-movement-corr/...
-  single-roi-noise-level/...
-  ...
-```
-
-To keep the data elsewhere, point `LAYER_DIFF_DATA` at it:
+SVCA / cvPCA outputs, and so on) rather than raw recordings. Download
+`layer-diff-paper-data.tar.gz` (DOI: TBD; 301 MB, 794 MB unpacked) and unpack it:
 
 ```bash
-export LAYER_DIFF_DATA=/path/to/downloaded/data
+tar xzf layer-diff-paper-data.tar.gz
+```
+
+That gives a single `layer-diff-paper-data/` folder. Either move its contents
+into `data/` at the root of this repository, or leave it where it is and point
+`LAYER_DIFF_DATA` at it:
+
+```bash
+export LAYER_DIFF_DATA=/path/to/layer-diff-paper-data
 export LAYER_DIFF_FIGS=/path/to/figure/output   # optional, defaults to ./figures
 ```
 
 `data_manifest.toml` describes every folder in the archive and lists the figure
-panels that read it. To check a download is complete:
+panels that read it; `DATASET.md` inside the archive is the same thing written
+out. To check a download is complete, and that it is intact:
 
 ```bash
 uv run python scripts/stage_data.py --check
+cd $LAYER_DIFF_DATA && sha256sum -c SHA256SUMS
 ```
 
 ## Usage
