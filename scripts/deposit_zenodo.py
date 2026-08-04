@@ -34,6 +34,10 @@ Usage
 
     # correct the metadata of a draft, leaving its file alone
     python scripts/deposit_zenodo.py --deposition 1234567 --metadata-only
+
+    # make it public.  This registers the DOI and cannot be undone; the files
+    # can no longer be changed except by depositing a new version.
+    python scripts/deposit_zenodo.py --deposition 1234567 --publish
 """
 
 import argparse
@@ -165,13 +169,18 @@ def main():
     parser.add_argument('--metadata-only', action='store_true',
                         help='rewrite the metadata of an existing draft and '
                              'upload nothing')
+    parser.add_argument('--publish', action='store_true',
+                        help='make an existing draft public.  Registers the '
+                             'DOI; cannot be undone')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
 
     if args.metadata_only and args.deposition is None:
         sys.exit('--metadata-only needs --deposition.')
+    if args.publish and args.deposition is None:
+        sys.exit('--publish needs --deposition.')
 
-    if not args.metadata_only and not os.path.isfile(args.archive):
+    if not (args.metadata_only or args.publish) and not os.path.isfile(args.archive):
         sys.exit('No archive at %s.  Run scripts/package_data.py first.'
                  % args.archive)
 
@@ -190,6 +199,16 @@ def main():
         return
 
     token = read_token(args.token_file)
+
+    if args.publish:
+        record = request(token, 'POST',
+                         '%s/deposit/depositions/%d/actions/publish'
+                         % (API, args.deposition))
+        print('Published record %d' % record['id'])
+        print('  DOI:  %s' % record.get('doi'))
+        print('  page: %s' % record['links'].get('record_html',
+                                                 record['links'].get('html')))
+        return
 
     if args.metadata_only:
         draft = request(token, 'PUT', '%s/deposit/depositions/%d'

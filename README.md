@@ -6,6 +6,8 @@ Code to reproduce the figures in:
 > deep layers of mouse visual cortex.*
 > bioRxiv 2025.06.30.662366
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21788346.svg)](https://doi.org/10.5281/zenodo.21788346)
+
 ## Repository layout
 
 ```
@@ -78,12 +80,14 @@ uv sync --group raster
 
 ## Data
 
-The plotting scripts read pre-computed intermediates (per-ROI correlation tables,
-SVCA / cvPCA outputs, and so on) rather than raw recordings. Download `layer-diff-paper-data.tar.gz` from Zenodo
-([10.5281/zenodo.21788346](https://doi.org/10.5281/zenodo.21788346);
-301 MiB, 794 MiB unpacked) and unpack it:
+The plotting scripts read pre-computed intermediates (per-ROI correlation
+tables, SVCA / cvPCA outputs, and so on) rather than raw recordings. They are
+archived on Zenodo at
+[10.5281/zenodo.21788346](https://doi.org/10.5281/zenodo.21788346) as a single
+301 MiB download, 794 MiB unpacked:
 
 ```bash
+curl -LO https://zenodo.org/records/21788346/files/layer-diff-paper-data.tar.gz
 tar xzf layer-diff-paper-data.tar.gz
 ```
 
