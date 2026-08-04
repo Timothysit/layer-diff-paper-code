@@ -42,11 +42,12 @@ ARCHIVE_STEM = 'layer-diff-paper-data'
 GENERATED = ['DATASET.md', 'SHA256SUMS']
 
 CITATION = (
-    'Sit, T. P. H. et al. Layer differences in movement and visual response in '
-    'the visual cortex.')
+    'Sit, T. P. H., Bimbard, C., Lebedeva, A., Carandini, M., Coen, P. & '
+    'Harris, K. D. Different representations in layer 2/3 and layer 5 '
+    'excitatory neurons of the primary visual cortex.')
 
 DESCRIPTION_HEADER = """\
-# Layer differences in movement and visual response in the visual cortex
+# Different representations in layer 2/3 and layer 5 excitatory neurons of the primary visual cortex
 
 Analysis intermediates for the figures of:
 

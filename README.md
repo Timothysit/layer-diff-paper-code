@@ -79,8 +79,9 @@ uv sync --group raster
 ## Data
 
 The plotting scripts read pre-computed intermediates (per-ROI correlation tables,
-SVCA / cvPCA outputs, and so on) rather than raw recordings. Download
-`layer-diff-paper-data.tar.gz` (DOI: TBD; 301 MB, 794 MB unpacked) and unpack it:
+SVCA / cvPCA outputs, and so on) rather than raw recordings. Download `layer-diff-paper-data.tar.gz` from Zenodo
+([10.5281/zenodo.21788346](https://doi.org/10.5281/zenodo.21788346);
+301 MiB, 794 MiB unpacked) and unpack it:
 
 ```bash
 tar xzf layer-diff-paper-data.tar.gz
