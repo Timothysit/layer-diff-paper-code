@@ -1,0 +1,534 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="210mm"
+   height="297mm"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg23182"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   sodipodi:docname="paper-summary-figure-v3.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview23184"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="false"
+     inkscape:zoom="2.185659"
+     inkscape:cx="523.86945"
+     inkscape:cy="216.4107"
+     inkscape:window-width="1991"
+     inkscape:window-height="1379"
+     inkscape:window-x="565"
+     inkscape:window-y="59"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="text_18-9" />
+  <defs
+     id="defs23179">
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath23642">
+      <g
+         id="g23646">
+        <rect
+           height="16.42754"
+           width="8.4313536"
+           x="24.144098"
+           y="50.61961"
+           id="rect23644"
+           style="stroke-width:0.0755498" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath23642-5">
+      <g
+         id="g23646-3">
+        <rect
+           height="16.42754"
+           width="8.4313536"
+           x="24.144098"
+           y="50.61961"
+           id="rect23644-5"
+           style="stroke-width:0.0755498" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath23642-5-2">
+      <g
+         id="g23646-3-9">
+        <rect
+           height="16.42754"
+           width="8.4313536"
+           x="24.144098"
+           y="50.61961"
+           id="rect23644-5-1"
+           style="stroke-width:0.0755498" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath23642-5-2-7">
+      <g
+         id="g23646-3-9-0">
+        <rect
+           height="16.42754"
+           width="8.4313536"
+           x="24.144098"
+           y="50.61961"
+           id="rect23644-5-1-9"
+           style="stroke-width:0.0755498" />
+      </g>
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath15493">
+      <rect
+         style="fill:#ffa1a3;fill-opacity:1;stroke:#0000ff;stroke-width:3.8695e-07;stroke-dasharray:none;stroke-opacity:1"
+         id="rect15495"
+         width="49.509995"
+         height="9.1871672"
+         x="72.224792"
+         y="132.11455" />
+    </clipPath>
+    <marker
+       style="overflow:visible"
+       id="TriangleStart-5-9-4-7"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="TriangleStart"
+       markerWidth="13.324"
+       markerHeight="15.403468"
+       viewBox="0 0 5.3244081 6.1553851"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid"
+       markerUnits="userSpaceOnUse">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135-4-3-5-8" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="TriangleStart-5-9-4-7-8"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="TriangleStart"
+       markerWidth="8.3240004"
+       markerHeight="9.6231213"
+       viewBox="0 0 5.3244081 6.1553851"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid"
+       markerUnits="userSpaceOnUse">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135-4-3-5-8-4" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="TriangleStart-5-9-4-7-8-2"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="TriangleStart"
+       markerWidth="8.3240004"
+       markerHeight="9.6231213"
+       viewBox="0 0 5.3244081 6.1553851"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid"
+       markerUnits="userSpaceOnUse">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135-4-3-5-8-4-0" />
+    </marker>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath24171">
+      <rect
+         style="fill:#0000ff;fill-opacity:1;stroke:#0000ff;stroke-width:0;stroke-dasharray:none;stroke-opacity:1"
+         id="rect24173"
+         width="47.072533"
+         height="9.8790607"
+         x="103.89462"
+         y="126.81436" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath15493-8">
+      <rect
+         style="fill:#ffa1a3;fill-opacity:1;stroke:#0000ff;stroke-width:3.8695e-07;stroke-dasharray:none;stroke-opacity:1"
+         id="rect15495-9"
+         width="49.509995"
+         height="9.1871672"
+         x="72.224792"
+         y="132.11455" />
+    </clipPath>
+    <marker
+       style="overflow:visible"
+       id="TriangleStart-5-9-4-2"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="TriangleStart"
+       markerWidth="13.324"
+       markerHeight="15.403468"
+       viewBox="0 0 5.3244081 6.1553851"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid"
+       markerUnits="userSpaceOnUse">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135-4-3-5-6" />
+    </marker>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath35759">
+      <rect
+         style="fill:#0000ff;fill-opacity:1;stroke:#0000ff;stroke-width:0;stroke-dasharray:none;stroke-opacity:1"
+         id="rect35761"
+         width="76.129105"
+         height="27.486214"
+         x="-25.538033"
+         y="147.98918" />
+    </clipPath>
+    <marker
+       style="overflow:visible"
+       id="TriangleStart-5-9-4-2-1"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="TriangleStart"
+       markerWidth="13.324"
+       markerHeight="15.403468"
+       viewBox="0 0 5.3244081 6.1553851"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid"
+       markerUnits="userSpaceOnUse">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135-4-3-5-6-7" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="TriangleStart-5-9-4-2-1-7"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="TriangleStart"
+       markerWidth="11.324"
+       markerHeight="13.09133"
+       viewBox="0 0 5.3244081 6.1553851"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid"
+       markerUnits="userSpaceOnUse">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135-4-3-5-6-7-2" />
+    </marker>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath35759-9">
+      <rect
+         style="fill:#0000ff;fill-opacity:1;stroke:#0000ff;stroke-width:0;stroke-dasharray:none;stroke-opacity:1"
+         id="rect35761-3"
+         width="76.129105"
+         height="27.486214"
+         x="-25.538033"
+         y="147.98918" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath377893">
+      <rect
+         style="fill:#0000ff;fill-opacity:1;stroke:none;stroke-width:26.473;stroke-dasharray:none;stroke-opacity:1"
+         id="rect377895"
+         width="58.495014"
+         height="8.0757399"
+         x="-68.082703"
+         y="108.91496"
+         transform="rotate(-41.654814)" />
+    </clipPath>
+    <marker
+       style="overflow:visible"
+       id="TriangleStart-5-9-4-9-5"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="TriangleStart"
+       markerWidth="9.3240004"
+       markerHeight="10.779191"
+       viewBox="0 0 5.3244081 6.1553851"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid"
+       markerUnits="userSpaceOnUse">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135-4-3-5-5-4" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="TriangleStart-5-9-4-9-5-0"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="TriangleStart"
+       markerWidth="9.3240004"
+       markerHeight="10.779191"
+       viewBox="0 0 5.3244081 6.1553851"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid"
+       markerUnits="userSpaceOnUse">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135-4-3-5-5-4-2" />
+    </marker>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath377893-4">
+      <rect
+         style="fill:#0000ff;fill-opacity:1;stroke:none;stroke-width:26.473;stroke-dasharray:none;stroke-opacity:1"
+         id="rect377895-3"
+         width="58.495014"
+         height="8.0757399"
+         x="-68.082703"
+         y="108.91496"
+         transform="rotate(-41.654814)" />
+    </clipPath>
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       d="m 118.7756,50.771673 -1.73529,3.470505 h 3.47052 z"
+       id="use8-7-5"
+       style="fill:#4ca1a3;stroke:#000000;stroke-width:0.490804;stroke-linecap:butt;stroke-linejoin:round"
+       inkscape:export-filename="layer-diff-paper-summary-figure-v2.png"
+       inkscape:export-xdpi="300"
+       inkscape:export-ydpi="300" />
+    <path
+       d="m 123.08325,49.159331 -1.73529,3.470505 h 3.47052 z"
+       id="use8-7-5-3"
+       style="fill:#4ca1a3;stroke:#000000;stroke-width:0.490804;stroke-linecap:butt;stroke-linejoin:round" />
+    <path
+       d="m 126.72055,52.3603 -1.73529,3.470505 h 3.47052 z"
+       id="use8-7-5-3-6"
+       style="fill:#4ca1a3;stroke:#000000;stroke-width:0.490804;stroke-linecap:butt;stroke-linejoin:round" />
+    <path
+       d="m 130.36912,49.131525 -1.73529,3.470505 h 3.47052 z"
+       id="use8-7-5-3-6-7"
+       style="fill:#4ca1a3;stroke:#000000;stroke-width:0.490804;stroke-linecap:butt;stroke-linejoin:round" />
+    <path
+       d="m 28.09265,61.02138 -0.377749,0.755498 h 0.755498 z"
+       id="use10-4-1"
+       style="fill:#511281;stroke:#000000;stroke-width:0.0755498;stroke-linecap:butt;stroke-linejoin:round"
+       clip-path="url(#clipPath23642)"
+       transform="matrix(7.1205469,0,0,7.1205469,-80.202902,-355.30337)" />
+    <path
+       d="m 28.09265,61.02138 -0.377749,0.755498 h 0.755498 z"
+       id="use10-4-1-6"
+       style="fill:#511281;stroke:#000000;stroke-width:0.0755498;stroke-linecap:butt;stroke-linejoin:round"
+       clip-path="url(#clipPath23642-5)"
+       transform="matrix(7.1205469,0,0,7.1205469,-74.958691,-359.00455)" />
+    <path
+       d="m 28.09265,61.02138 -0.377749,0.755498 h 0.755498 z"
+       id="use10-4-1-6-2"
+       style="fill:#511281;stroke:#000000;stroke-width:0.0755498;stroke-linecap:butt;stroke-linejoin:round"
+       clip-path="url(#clipPath23642-5-2)"
+       transform="matrix(7.1205469,0,0,7.1205469,-70.273163,-353.40426)" />
+    <path
+       d="m 28.09265,61.02138 -0.377749,0.755498 h 0.755498 z"
+       id="use10-4-1-6-2-3"
+       style="fill:#511281;stroke:#000000;stroke-width:0.0755498;stroke-linecap:butt;stroke-linejoin:round"
+       clip-path="url(#clipPath23642-5-2-7)"
+       transform="matrix(7.1205469,0,0,7.1205469,-65.831047,-358.11912)" />
+    <g
+       id="text_13"
+       style="stroke-linecap:butt;stroke-linejoin:round"
+       transform="matrix(0.29577009,0,0,0.29577009,87.78103,42.216799)">
+      <text
+         style="font-style:normal;font-weight:normal;font-stretch:normal;font-size:11px;font-family:'DejaVu Sans';text-anchor:middle;fill:#4ca1a3;stroke-linecap:butt;stroke-linejoin:round"
+         x="127.07809"
+         y="15.558281"
+         id="text406331">Layer 2/3</text>
+    </g>
+    <g
+       id="text_14"
+       style="stroke-linecap:butt;stroke-linejoin:round"
+       transform="matrix(0.30063308,0,0,0.30063308,71.311329,68.833464)">
+      <text
+         style="font-style:normal;font-weight:normal;font-stretch:normal;font-size:11px;font-family:'DejaVu Sans';text-anchor:middle;fill:#511281;stroke-linecap:butt;stroke-linejoin:round"
+         x="181.70708"
+         y="15.558281"
+         id="text406334">Layer 5</text>
+    </g>
+    <g
+       id="text_18-9"
+       style="stroke-linecap:butt;stroke-linejoin:round"
+       transform="matrix(0.55643408,0,0,0.55643408,38.460092,-38.816952)">
+      <text
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.60797px;font-family:'DejaVu Sans';-inkscape-font-specification:'DejaVu Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-anchor:middle;stroke-linecap:butt;stroke-linejoin:round"
+         x="75.785492"
+         y="161.61617"
+         id="text243841">Vision</text>
+      <text
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.60797px;font-family:'DejaVu Sans';-inkscape-font-specification:'DejaVu Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-anchor:middle;stroke-linecap:butt;stroke-linejoin:round"
+         x="70.92038"
+         y="201.10614"
+         id="text243841-9">Movement</text>
+      <text
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.60797px;font-family:'DejaVu Sans';-inkscape-font-specification:'DejaVu Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-anchor:middle;stroke-linecap:butt;stroke-linejoin:round"
+         x="157.85352"
+         y="181.51183"
+         id="text243841-4"><tspan
+           sodipodi:role="line"
+           id="tspan29045"
+           x="157.85352"
+           y="181.51183">Lower dimensional</tspan><tspan
+           sodipodi:role="line"
+           x="157.85352"
+           y="191.02179"
+           id="tspan29049">code</tspan></text>
+      <text
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.60797px;font-family:'DejaVu Sans';-inkscape-font-specification:'DejaVu Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-anchor:middle;stroke-linecap:butt;stroke-linejoin:round"
+         x="159.20181"
+         y="234.83061"
+         id="text243841-4-7"><tspan
+           sodipodi:role="line"
+           id="tspan29045-8"
+           x="159.20181"
+           y="234.83061">Higher dimensional</tspan><tspan
+           sodipodi:role="line"
+           x="159.20181"
+           y="244.34058"
+           id="tspan29049-6">code</tspan></text>
+      <text
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.60797px;font-family:'DejaVu Sans';-inkscape-font-specification:'DejaVu Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-anchor:middle;stroke-linecap:butt;stroke-linejoin:round"
+         x="246.15765"
+         y="184.12758"
+         id="text243841-2"><tspan
+           sodipodi:role="line"
+           id="tspan11135"
+           x="246.15765"
+           y="184.12758">Synchronous</tspan><tspan
+           sodipodi:role="line"
+           x="246.15765"
+           y="193.63754"
+           id="tspan11139">fluctuation</tspan></text>
+      <path
+         style="fill:#ffa1a3;fill-opacity:1;stroke:#ff0000;stroke-width:5.75091;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#TriangleStart-5-9-4-7)"
+         d="m 94.886994,199.13631 36.711216,17.40155"
+         id="path25448-7-7-2-6" />
+      <g
+         id="g24237"
+         transform="rotate(-30.699412,191.00692,90.433061)">
+        <path
+           style="fill:#ffa1a3;fill-opacity:1;stroke:#ff0000;stroke-width:2.87545;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#TriangleStart-5-9-4-7-8)"
+           d="m 55.804475,126.38002 40.62539,0.32341"
+           id="path25448-7-7-2-6-3" />
+        <path
+           style="fill:#0000ff;fill-opacity:1;stroke:#0000ff;stroke-width:2.87545;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#TriangleStart-5-9-4-7-8-2)"
+           d="m 104.52682,126.66069 40.62539,0.32341"
+           id="path25448-7-7-2-6-3-6"
+           clip-path="url(#clipPath24171)"
+           transform="translate(-48.640995,-0.17160028)" />
+      </g>
+      <g
+         id="g15561"
+         transform="matrix(0.88169226,0.71727317,-0.73724585,1.0964946,145.0903,-61.606729)"
+         style="stroke-linecap:butt;stroke-linejoin:round">
+        <g
+           id="g26459"
+           transform="matrix(0.95317316,0.01525673,0.01950195,0.96373885,82.940777,13.205125)" />
+      </g>
+      <path
+         style="fill:#ffa1a3;fill-opacity:1;stroke:#ff0000;stroke-width:5.4761;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#TriangleStart-5-9-4-2)"
+         d="m 88.024396,158.82609 40.038954,0.44523"
+         id="path25448-7-7-2-64" />
+      <path
+         style="fill:#ffa1a3;fill-opacity:1;stroke:#ff0000;stroke-width:5.4761;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#TriangleStart-5-9-4-2-1)"
+         d="M 217.85771,178.8393 183.12676,158.91251"
+         id="path25448-7-7-2-64-2" />
+      <path
+         style="fill:#ffa1a3;fill-opacity:1;stroke:#ff0000;stroke-width:5.03204261;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#TriangleStart-5-9-4-2-1-7)"
+         d="m 219.97251,189.88541 -31.6376,24.54339"
+         id="path25448-7-7-2-64-2-2" />
+      <g
+         id="g37535-6"
+         transform="rotate(41.654814,86.143781,255.87517)"
+         style="stroke-linecap:butt;stroke-linejoin:round" />
+      <path
+         style="fill:#ffa1a3;fill-opacity:1;stroke:#ff0000;stroke-width:4.43014;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#TriangleStart-5-9-4-9-5)"
+         d="M 88.755458,163.87499 125.91367,197.424"
+         id="path25448-7-7-2-0-0" />
+      <path
+         style="fill:#0000ff;fill-opacity:1;stroke:#0000ff;stroke-width:4.43014;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#TriangleStart-5-9-4-9-5-0)"
+         d="M 21.934869,124.7957 59.563922,91.775664"
+         id="path25448-7-7-2-0-0-9"
+         clip-path="url(#clipPath377893-4)"
+         transform="matrix(0.11946206,0.99119557,-0.98488308,0.12050318,209.10288,127.39209)" />
+      <text
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.60797px;font-family:'DejaVu Sans';-inkscape-font-specification:'DejaVu Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-anchor:middle;fill:#ff0000;fill-opacity:1;stroke-linecap:butt;stroke-linejoin:round"
+         x="247.40274"
+         y="234.27277"
+         id="text243841-2-5"><tspan
+           sodipodi:role="line"
+           x="247.40274"
+           y="234.27277"
+           id="tspan11139-7">Excitation</tspan><tspan
+           sodipodi:role="line"
+           x="247.40274"
+           y="243.78273"
+           id="tspan380983" /></text>
+      <text
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.60797px;font-family:'DejaVu Sans';-inkscape-font-specification:'DejaVu Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-anchor:middle;fill:#0000ff;fill-opacity:1;stroke-linecap:butt;stroke-linejoin:round"
+         x="247.23134"
+         y="243.05591"
+         id="text243841-2-5-4"><tspan
+           sodipodi:role="line"
+           x="247.23134"
+           y="243.05591"
+           id="tspan11139-7-3">Inhibition</tspan><tspan
+           sodipodi:role="line"
+           x="247.23134"
+           y="252.56587"
+           id="tspan380983-1" /></text>
+    </g>
+  </g>
+</svg>

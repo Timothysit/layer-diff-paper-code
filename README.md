@@ -25,6 +25,7 @@ scripts/
   package_data.py    describes, checksums and archives it for deposit
 data/                analysis intermediates (downloaded, git-ignored)
 figures/             generated output (git-ignored)
+figures_static/      figures drawn by hand rather than generated (Figure 6)
 data_manifest.toml   what the dataset holds and which panels read each part
 ```
 
@@ -120,6 +121,12 @@ uv run python -m plotting.figure_1cd
 
 Each script prints the test statistics reported in the corresponding figure
 legend, and saves `.png` and `.svg` versions of the panel.
+
+Figure 6, the summary schematic, was drawn by hand in Inkscape and reads no data.
+It is kept as published in `figures_static/figure_6_summary.svg`.
+`code/plotting/figure_6.py` redraws it in matplotlib, with the inputs, layers and
+arrows listed as data, so the diagram can be extended. It is close to the
+published figure but not identical to it.
 
 ## Recordings
 
